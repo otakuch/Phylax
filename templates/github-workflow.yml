@@ -11,4 +11,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: otakuch/phylax@main   # pour figer la version : remplacer main par l'identifiant d'un commit
+      - uses: otakuch/phylax@v0.6.0

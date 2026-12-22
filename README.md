@@ -21,7 +21,7 @@ En 65 secondes, sans son : l'agent consigne son dossier P.L.A.T.O.N. avant d'agi
 ## Démarrer en cinq minutes
 
 ```bash
-pip install git+https://github.com/otakuch/phylax
+pip install git+https://github.com/otakuch/phylax@v0.6.0
 
 phylax init mon-agent --level 2 --ci   # crée la fiche, le canvas, le journal et le contrôle GitHub
 phylax validate                        # indique ce qui reste à compléter
@@ -50,8 +50,8 @@ phylax explain -C exemples/agent-relance-factures d-2027-0112-007
 
 ## Déployer
 
-- **GitHub** : `phylax init --ci`, ou l'étape `uses: otakuch/phylax@main` dans un workflow.
-- **Docker** : `docker build -t phylax https://github.com/otakuch/phylax.git`, puis `docker run --rm -v "$PWD:/workspace" phylax audit`.
+- **GitHub** : `phylax init --ci`, ou l'étape `uses: otakuch/phylax@v0.6.0` dans un workflow.
+- **Docker** : `docker build -t phylax https://github.com/otakuch/phylax.git#v0.6.0`, puis `docker run --rm -v "$PWD:/workspace" phylax audit`.
 - **Dans votre code** : `from phylax import gate`. L'action n'est exécutée que si la porte l'autorise ([exemple exécutable](exemples/integration-python/harnais.py)).
 
 Guide complet, codes de sortie, exploitation et arrêt d'urgence : [`docs/deploiement.md`](docs/deploiement.md).
