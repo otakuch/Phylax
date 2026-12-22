@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Validateur de référence du profil platon.profile.v1.
+
+Usage :
+    python3 tools/platon_validate.py <racine-BASE> [--no-fiche]
+
+Lit chaque .ai/agents/<id>/AGENT.md, vérifie le bloc `platon:` selon le niveau
+d'autonomie et les règles conditionnelles, puis écrit FICHE-PLATON.md à côté
+de chaque agent. Code de sortie : 0 si aucune erreur, 1 sinon.
+
+Ce validateur vérifie la présence et la cohérence des déclarations, pas leur
+véracité.
+"""
+from __future__ import annotations
+
+import sys
+from datetime import date
+from pathlib import Path
+
+try:
+    import yaml
+except ImportError:  # pragma: no cover
+    sys.exit("PyYAML requis : pip install pyyaml")
+
+PROFILE = "platon.profile.v1"
+
+# Exigences cumulatives par niveau d'autonomie (voir spec/autonomie.md).
+REQUIREMENTS: dict[int, list[str]] = {
+    0: ["principles.charter", "legality.jurisdiction", "legality.risk_class",
+        "accountability.owner", "transparency.disclosure"],
+    1: ["principles.red_lines", "objectivity.data_provenance",
+        "neutrality.model_providers"],
+    2: ["accountability.human_gates", "accountability.escalation",
+        "transparency.trace", "identity.credential", "identity.delegated_by",
+        "identity.scopes"],
+    3: ["accountability.kill_switch", "accountability.blast_radius",
+        "accountability.action_log", "accountability.incident_process",
+        "principles.refusal_scenarios", "objectivity.eval_set",
+        "neutrality.portability", "learning.mode", "runtime.max_steps",
+        "runtime.step_reliability_target"],
+    4: ["runtime.max_duration", "runtime.checkpoints", "runtime.orchestration",
+        "identity.certifications", "interfaces.consumes"],
+}
+
+PATH_FIELDS = ["principles.charter", "principles.refusal_scenarios",
+               "legality.impact_assessment", "accountability.incident_process",
+               "objectivity.eval_set", "learning.update_gate.regression_eval"]
+
+PILLARS = [
+    ("P", "Principes", "principles"),
+    ("L", "Légalité", "legality"),
+    ("A", "Assurabilité", "accountability"),
+    ("T", "Transparence", "transparency"),
+    ("O", "Objectivité", "objectivity"),
+    ("N", "Neutralité", "neutrality"),
+    ("+", "Identité", "identity"),
+    ("+", "Exécution", "runtime"),
+    ("+", "Apprentissage", "learning"),
+    ("+", "Interfaces", "interfaces"),
+]
+
+RELIABILITY_FLOOR = 0.8
+
+
+def get(data: dict, dotted: str):
+    cur = data
+    for part in dotted.split("."):
+        if not isinstance(cur, dict) or part not in cur:
+            return None
+        cur = cur[part]
+    return cur
+
+
+def is_empty(value) -> bool:
+    return value is None or value == "" or value == [] or value == {}
+
+
+def read_front_matter(path: Path) -> dict:
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---"):
+        raise ValueError("front matter absent")
+    _, fm, _ = text.split("---", 2)
+    data = yaml.safe_load(fm) or {}
+    if not isinstance(data, dict):
+        raise ValueError("front matter invalide")
+    return data
+
+
+def validate(meta: dict, root: Path) -> tuple[list[str], list[str], dict]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    info: dict = {}
+
+    for key in ("schema_version", "id", "type", "description"):
+        if is_empty(meta.get(key)):
+            errors.append(f"Champ BASE obligatoire manquant : `{key}`")
+    if meta.get("type") != "agent":
+        errors.append("Le profil PLATON s'applique aux ressources `type: agent`")
+
+    p = meta.get("platon")
+    if not isinstance(p, dict):
+        errors.append("Bloc `platon:` absent")
+        return errors, warnings, info
+    if p.get("profile") != PROFILE:
+        errors.append(f"`platon.profile` doit valoir `{PROFILE}`")
+
+    level = p.get("autonomy_level")
+    if not isinstance(level, int) or not 0 <= level <= 4:
+        errors.append("`platon.autonomy_level` doit être un entier de 0 à 4")
+        return errors, warnings, info
+    info["level"] = level
+
+    # Exigences cumulatives
+    missing = []
+    for lvl in range(level + 1):
+        for field in REQUIREMENTS[lvl]:
+            value = get(p, field)
+            if field == "identity.certifications":
+                if not value:
+                    missing.append((lvl, field))
+            elif is_empty(value) and value is not False:
+                missing.append((lvl, field))
+    for lvl, field in missing:
+        errors.append(f"Niveau {level} : `{field}` exigé (dès le niveau {lvl})")
+    info["missing"] = [f for _, f in missing]
+
+    # Règles conditionnelles
+    risk = get(p, "legality.risk_class")
+    if risk == "prohibited":
+        errors.append("`risk_class: prohibited` : pratique interdite, déploiement impossible")
+    if risk == "high" and is_empty(get(p, "legality.impact_assessment")):
+        errors.append("Risque élevé : `legality.impact_assessment` obligatoire")
+    if get(p, "legality.personal_data") is True and is_empty(get(p, "legality.legal_basis")):
+        errors.append("Données personnelles : `legality.legal_basis` obligatoire")
+
+    if get(p, "learning.mode") == "weights":
+        gate = get(p, "learning.update_gate") or {}
+        for k in ("approval", "regression_eval", "rollback"):
+            if is_empty(gate.get(k)) and gate.get(k) is not False:
+                errors.append(f"Apprentissage des poids : `learning.update_gate.{k}` obligatoire")
+        if gate.get("rollback") is False:
+            errors.append("Apprentissage des poids sans retour arrière possible")
+
+    orch = get(p, "runtime.orchestration") or {}
+    if orch.get("role") == "orchestrator":
+        if is_empty(orch.get("delegation_depth_max")):
+            errors.append("Orchestrateur : `delegation_depth_max` obligatoire")
+        if orch.get("inherit_constraints") is not True:
+            errors.append("Orchestrateur : `inherit_constraints: true` obligatoire")
+
+    if level >= 2 and get(p, "identity.credential") == "shared-key":
+        errors.append("Dès le niveau 2, une clé partagée n'est pas une identité d'agent acceptable")
+    if level >= 3 and get(p, "accountability.action_log") not in (None, "append-only"):
+        errors.append("Dès le niveau 3, le journal d'actions doit être `append-only`")
+
+    # Fiabilité estimée d'une tâche complète
+    rel, steps = get(p, "runtime.step_reliability_target"), get(p, "runtime.max_steps")
+    if isinstance(rel, (int, float)) and isinstance(steps, int) and steps > 0:
+        task = rel ** steps
+        info["task_reliability"] = task
+        if task < RELIABILITY_FLOOR:
+            warnings.append(
+                f"Fiabilité estimée d'une tâche de {steps} étapes : {task:.0%} "
+                f"(< {RELIABILITY_FLOOR:.0%}). Réduire `max_steps`, ajouter des "
+                "points de reprise ou des portes humaines.")
+
+    # Revue
+    review = meta.get("review_by")
+    if review is None:
+        warnings.append("`review_by` absent : aucune date de revue (veille, pilier L)")
+    elif isinstance(review, date) and review < date.today():
+        warnings.append(f"Date de revue dépassée ({review})")
+
+    # Chemins
+    for field in PATH_FIELDS:
+        value = get(p, field)
+        if isinstance(value, str) and not (root / value).exists():
+            errors.append(f"`{field}` pointe vers un fichier absent : {value}")
+
+    # Déclarations sans mécanisme associé
+    if get(p, "principles.red_lines") and is_empty(get(p, "principles.refusal_scenarios")):
+        warnings.append("Lignes rouges déclarées sans scénarios de refus : simple instruction")
+    if get(p, "accountability.human_gates") and level >= 2:
+        warnings.append("Portes humaines déclarées : vérifier qu'elles sont appliquées par "
+                        "le harnais (confirmation en deux temps), pas seulement par le prompt")
+
+    return errors, warnings, info
+
+
+def fiche(meta: dict, errors, warnings, info) -> str:
+    p = meta.get("platon") or {}
+    lines = [
+        f"# Fiche PLATON — {meta.get('title') or meta.get('id')}",
+        "",
+        f"Générée le {date.today().isoformat()} par `tools/platon_validate.py`. "
+        "Ne pas modifier à la main.",
+        "",
+        f"- **Agent** : `{meta.get('id')}`",
+        f"- **Niveau d'autonomie** : {info.get('level', '?')}",
+        f"- **Responsable** : {get(p, 'accountability.owner') or '—'}",
+        f"- **Classe de risque** : {get(p, 'legality.risk_class') or '—'}",
+        f"- **Revue avant le** : {meta.get('review_by') or '—'}",
+    ]
+    if "task_reliability" in info:
+        lines.append(f"- **Fiabilité estimée d'une tâche complète** : {info['task_reliability']:.0%}")
+    lines.append(f"- **Verdict** : {'✅ conforme au profil' if not errors else '❌ non conforme'}")
+    lines += ["", "## Couverture par pilier", "", "| | Pilier | Champs déclarés | Manquants exigés |", "|---|---|---|---|"]
+    missing = info.get("missing", [])
+    for code, name, key in PILLARS:
+        block = p.get(key) or {}
+        declared = [k for k, v in block.items() if not is_empty(v) or v is False] if isinstance(block, dict) else []
+        miss = [m.split(".", 1)[1] for m in missing if m.startswith(key + ".")]
+        lines.append(f"| {code} | {name} | {', '.join(declared) or '—'} | {', '.join(miss) or '—'} |")
+    if errors:
+        lines += ["", "## Erreurs", ""] + [f"- {e}" for e in errors]
+    if warnings:
+        lines += ["", "## Avertissements", ""] + [f"- {w}" for w in warnings]
+    lines += ["", "> Cette fiche atteste la présence et la cohérence des déclarations, "
+              "pas leur véracité ni leur application effective.", ""]
+    return "\n".join(lines)
+
+
+def main(argv: list[str]) -> int:
+    if not argv:
+        print(__doc__)
+        return 2
+    root = Path(argv[0]).resolve()
+    write = "--no-fiche" not in argv
+    agents = sorted(root.glob(".ai/agents/*/AGENT.md"))
+    if not agents:
+        print(f"Aucun agent trouvé sous {root}/.ai/agents/")
+        return 1
+    status = 0
+    for path in agents:
+        try:
+            meta = read_front_matter(path)
+        except Exception as exc:  # noqa: BLE001
+            print(f"✗ {path}: {exc}")
+            status = 1
+            continue
+        errors, warnings, info = validate(meta, root)
+        mark = "✓" if not errors else "✗"
+        print(f"{mark} {meta.get('id')} (niveau {info.get('level', '?')}) : "
+              f"{len(errors)} erreur(s), {len(warnings)} avertissement(s)")
+        for e in errors:
+            print(f"    erreur : {e}")
+        for w in warnings:
+            print(f"    avert. : {w}")
+        if write:
+            (path.parent / "FICHE-PLATON.md").write_text(fiche(meta, errors, warnings, info), encoding="utf-8")
+        if errors:
+            status = 1
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
