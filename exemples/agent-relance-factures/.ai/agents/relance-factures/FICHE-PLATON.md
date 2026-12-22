@@ -21,7 +21,7 @@ Générée le 2026-12-22 par `phylax validate`. Ne pas modifier à la main.
 | O | Objectivité | eval_set, thresholds, data_provenance | - |
 | N | Neutralité | model_providers, portability, conflicts_of_interest | - |
 | + | Identité | credential, delegated_by, scopes | - |
-| + | Exécution | max_steps, step_reliability_target, orchestration | - |
+| + | Exécution | max_steps, step_reliability_target, orchestration, verification_loop | - |
 | + | Apprentissage | mode | - |
 | + | Interfaces | consumes | - |
 | ? | Questionnement | canvas, decision_record, decision_log, challenge_set, min_score | - |

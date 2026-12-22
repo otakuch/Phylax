@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/otakuch/phylax/schema/platon.verification.v1.schema.json",
+  "title": "Constat de vérification platon.verification.v1",
+  "description": "Ce qui s'est réellement passé après une décision. Ajouté au même journal chaîné que les dossiers, par la boucle ou par `phylax confirm`.",
+  "type": "object",
+  "required": [
+    "schema",
+    "decision_id",
+    "agent_id",
+    "timestamp",
+    "status",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "platon.verification.v1"
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agent_id": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "confirmed",
+        "mismatch",
+        "unverified",
+        "resolved",
+        "abandoned"
+      ]
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 3
+    },
+    "by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "chain": {
+      "type": "object"
+    }
+  }
+}

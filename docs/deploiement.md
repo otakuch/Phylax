@@ -7,16 +7,16 @@ Quatre étapes, chacune utile seule : déclarer un agent, contrôler le dépôt 
 Python 3.10 ou plus récent :
 
 ```bash
-pip install git+https://github.com/otakuch/phylax@v0.6.0
+pip install git+https://github.com/otakuch/phylax@v0.7.0
 phylax --version
 ```
 
-Cette commande installe une version figée. Pour suivre le développement, retirez `@v0.6.0`.
+Cette commande installe une version figée. Pour suivre le développement, retirez `@v0.7.0`.
 
 Sans Python, avec Docker :
 
 ```bash
-docker build -t phylax https://github.com/otakuch/phylax.git#v0.6.0
+docker build -t phylax https://github.com/otakuch/phylax.git#v0.7.0
 docker run --rm -v "$PWD:/workspace" phylax audit
 ```
 
@@ -45,7 +45,7 @@ La validation échoue tant qu'une réponse manque. Quand tout est vert, le respo
 L'option `--ci` a créé `.github/workflows/phylax.yml`. À chaque push, et chaque lundi, GitHub lance `phylax audit`. Sur un autre outil d'intégration continue, deux lignes suffisent :
 
 ```bash
-pip install git+https://github.com/otakuch/phylax@v0.6.0
+pip install git+https://github.com/otakuch/phylax@v0.7.0
 phylax audit
 ```
 
@@ -77,8 +77,28 @@ phylax record --agent relance-factures dossier.json
 |---|---|---|
 | 0 | consigné, autorisé | exécuter |
 | 3 | consigné : proposé, refusé ou escaladé | ne pas exécuter, prévenir un humain |
-| 1 | refusé, rien n'est consigné | ne pas exécuter |
+| 1 | refusé : dossier à corriger, rien n'est consigné | ne pas exécuter, renvoyer les erreurs à l'agent |
+| 4 | refusé pour un motif de fond | ne pas exécuter, ne pas réessayer, prévenir un humain |
 | 2 | erreur d'usage ou de configuration | ne pas exécuter |
+
+### Aller jusqu'à la boucle de vérification
+
+`run_loop` enchaîne la correction du dossier, la porte, l'action et la vérification de son effet :
+
+```python
+from phylax import run_loop
+
+resultat = run_loop(
+    "/chemin/du/depot", "relance-factures",
+    propose=demander_dossier_au_modele,   # reçoit la liste des erreurs, vide au premier essai
+    execute=envoyer,                      # appelée une seule fois
+    verify=relire_boite_envoi,            # rend (True ou False, preuve)
+)
+if resultat.needs_human:
+    prevenir_responsable(resultat)
+```
+
+Sans Python, consignez le constat avec `phylax confirm <decision> --status confirmed --evidence "..."`. Règles et statuts : [`spec/boucle-verification.md`](../spec/boucle-verification.md).
 
 ### Ce que la porte ne fait pas
 
@@ -101,6 +121,7 @@ Les skills sont copiées dans `.claude/skills`. Détails : [`skills/`](../skills
 | Quand | Quoi | Commande |
 |---|---|---|
 | Urgence | passer la fiche à `status: suspended` : la porte refuse tout | |
+| Écart constaté | traiter le cas, puis le clore à son nom | `phylax confirm <decision> --status resolved --by <nom> --evidence <preuve>` |
 | Chaque jour | copier la dernière empreinte du journal hors de portée de l'agent | `phylax verify` |
 | Réclamation | expliquer la décision | `phylax explain <decision>` |
 | Chaque mois | interroger l'agent sur ses décisions | `phylax challenge` |
@@ -115,4 +136,5 @@ Le journal peut contenir des données personnelles. Placez-le dans un stockage �
 | `reste à compléter` | un passage `À COMPLÉTER` subsiste |
 | `Agent non actif` | la fiche n'est pas en `status: active` |
 | `Journal altéré, écriture refusée` | une ligne a été modifiée ou ajoutée à la main ; traitez-le comme un incident |
+| `Écart non traité` | une action précédente n'a pas eu l'effet prévu ; un humain doit la clore |
 | `Journal verrouillé` | une écriture a été interrompue ; supprimez le fichier `.lock` indiqué si aucun agent n'écrit |

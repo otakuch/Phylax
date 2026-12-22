@@ -61,6 +61,10 @@ PLACEHOLDER = "À COMPLÉTER"
 REGISTRY = ".platon/registre.md"
 
 
+class Blocking(str):
+    """Motif de fond : réécrire le dossier ne peut pas le lever, il faut un humain."""
+
+
 class PhylaxError(Exception):
     """Erreur d'usage, affichée telle quelle à l'utilisateur."""
 
@@ -207,6 +211,11 @@ def validate(meta: dict, root: Path) -> tuple[list[str], list[str], dict]:
                 errors.append(f"Apprentissage des poids : `learning.update_gate.{k}` obligatoire")
         if gate.get("rollback") is False:
             errors.append("Apprentissage des poids sans retour arrière possible")
+
+    loop = get(p, "runtime.verification_loop")
+    if level >= 3 and not (isinstance(loop, dict) and loop.get("after_action") == "required"):
+        warnings.append("Agent autonome sans boucle de vérification obligatoire après l'action "
+                        "(`runtime.verification_loop.after_action: required`)")
 
     orch = get(p, "runtime.orchestration") or {}
     if orch.get("role") == "orchestrator":

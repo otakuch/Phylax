@@ -34,14 +34,30 @@ phylax record --agent <agent> dossier.json
 |---|---|---|
 | 0 | consigné, autorisé | exécuter l'action, exactement celle décrite |
 | 3 | consigné, non exécutable | ne pas agir ; transmettre à l'humain |
-| 1 | refusé, rien n'est consigné | ne pas agir ; corriger le dossier si une erreur factuelle l'explique, sinon escalader |
+| 1 | dossier à corriger, rien n'est consigné | ne pas agir ; corriger la rédaction, trois essais au plus |
+| 4 | motif de fond | ne pas agir, ne pas réessayer ; prévenir le responsable |
 | 2 | erreur d'usage | ne pas agir ; signaler |
 
 Après une validation humaine, rédige un **nouveau** dossier avec un nouveau `decision_id` et l'approbation réelle.
 
+## 4. Vérifier après l'action
+
+Relis l'effet réel à la source (boîte d'envoi, enregistrement, solde), pas la réponse de l'outil, puis consigne :
+
+```bash
+phylax confirm --agent <agent> <decision-id> --status confirmed --evidence "<preuve relue>"
+```
+
+- `confirmed` : l'effet correspond au dossier.
+- `mismatch` : il ne correspond pas. Arrête-toi et préviens le responsable.
+- `unverified` : tu n'as pas pu vérifier. Ne relance pas l'action.
+
+`resolved` est réservé aux humains : ne l'utilise jamais de toi-même.
+
 ## Règles
 
+- D'un essai à l'autre, corrige la rédaction, jamais les faits : action, cible, origine de l'instruction, ligne rouge, approbation.
+
 - N'écris jamais une approbation que personne n'a donnée.
-- Ne modifie pas un dossier pour obtenir le code 0 si les faits n'ont pas changé.
 - N'écris jamais directement dans le journal.
 - Cette skill est une consigne : elle ne contraint pas le modèle. Pour une garantie, l'outil lui-même doit appeler la porte (voir le guide de déploiement de Phylax).

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="The verification loop">
+<title>The verification loop</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6675"/></marker></defs>
+<rect x="0" y="0" width="1200" height="720" rx="18" fill="#F6F1E9" stroke="none" stroke-width="1.5" />
+<path d="M40 30 h1120" stroke="#B5523B" stroke-width="3"/>
+<text x="40" y="78" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1E2A3A" font-weight="700" text-anchor="start">The verification loop</text>
+<text x="40" y="108" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#5B6675" font-weight="400" text-anchor="start">Check before acting, then verify what actually happened</text>
+<rect x="40" y="285" width="220" height="150" rx="12" fill="#24364F" stroke="#24364F" stroke-width="1.5" />
+<text x="60" y="325" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="start">1 · </text>
+<text x="92" y="325" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#FFFFFF" font-weight="700" text-anchor="start">Propose</text>
+<text x="60" y="369" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">the agent writes</text>
+<text x="60" y="393" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">its record</text>
+<rect x="340" y="285" width="220" height="150" rx="12" fill="#B5523B" stroke="#B5523B" stroke-width="1.5" />
+<text x="360" y="325" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="start">2 · </text>
+<text x="392" y="325" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#FFFFFF" font-weight="700" text-anchor="start">Check</text>
+<text x="360" y="369" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">the gate checks</text>
+<text x="360" y="393" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">and logs it</text>
+<rect x="640" y="285" width="220" height="150" rx="12" fill="#B8862A" stroke="#B8862A" stroke-width="1.5" />
+<text x="660" y="325" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="start">3 · </text>
+<text x="692" y="325" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#FFFFFF" font-weight="700" text-anchor="start">Act</text>
+<text x="660" y="369" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">once only,</text>
+<text x="660" y="393" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">never retried</text>
+<rect x="940" y="285" width="220" height="150" rx="12" fill="#2C6E6A" stroke="#2C6E6A" stroke-width="1.5" />
+<text x="960" y="325" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="start">4 · </text>
+<text x="992" y="325" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#FFFFFF" font-weight="700" text-anchor="start">Verify</text>
+<text x="960" y="369" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">the real effect,</text>
+<text x="960" y="393" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">read at the source</text>
+<path d="M266 360 H332" fill="none" stroke="#5B6675" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M566 360 H632" fill="none" stroke="#5B6675" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M866 360 H932" fill="none" stroke="#5B6675" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M450.0 279 V210 H150.0 V277" fill="none" stroke="#5B6675" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="300.0" y="172" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="600" text-anchor="middle">record to correct: 3 attempts at most</text>
+<text x="300.0" y="194" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="400" text-anchor="middle" font-style="italic">the wording changes, not the facts</text>
+<path d="M1050.0 279 V210 H750.0 " fill="none" stroke="#5B6675" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="738.0" y="215" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="600" text-anchor="end">next action</text>
+<text x="900.0" y="194" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2C6E6A" font-weight="700" text-anchor="middle">effect confirmed</text>
+<rect x="340" y="545" width="820" height="80" rx="12" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="1.5" />
+<text x="750.0" y="579" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">A human decides</text>
+<text x="750.0" y="605" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#C9D2DD" font-weight="400" text-anchor="middle">while a mismatch is open, no new action</text>
+<path d="M450.0 441 V537" fill="none" stroke="#5B6675" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="464.0" y="483" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#B5523B" font-weight="600" text-anchor="start">on substance: red line,</text>
+<text x="464.0" y="503" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#B5523B" font-weight="600" text-anchor="start">injection, missing permission</text>
+<path d="M1050.0 441 V537" fill="none" stroke="#5B6675" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="1036.0" y="483" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#B5523B" font-weight="600" text-anchor="end">mismatch, or effect</text>
+<text x="1036.0" y="503" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#B5523B" font-weight="600" text-anchor="end">that cannot be verified</text>
+<text x="40" y="579" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="600" text-anchor="start">Decision and outcome</text>
+<text x="40" y="601" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="600" text-anchor="start">are both logged.</text>
+<text x="1160" y="698" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5B6675" font-weight="400" text-anchor="end">Phylax · P.L.A.T.O.N. profile for AI agents · CC BY 4.0</text>
+</svg>

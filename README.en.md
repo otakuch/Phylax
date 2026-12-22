@@ -4,7 +4,7 @@
 
 > *Phylax* is Greek for "guardian", after the guardians of the city in Plato's *Republic*. Phylax is an open format to declare, validate and audit **AI agents that act**, along the six pillars of the **P.L.A.T.O.N.** framework: Principles, Legality, Accountability, Transparency, Objectivity, Neutrality.
 
-Status: **draft v0.6** · Author: Naully Nicolas (Platopixel / Guérill-iA) · [Website](https://otakuch.github.io/Phylax/README.en.html)
+Status: **draft v0.7** · Author: Naully Nicolas (Platopixel / Guérill-iA) · [Website](https://otakuch.github.io/Phylax/README.en.html)
 
 [![CI](https://github.com/otakuch/phylax/actions/workflows/ci.yml/badge.svg)](https://github.com/otakuch/phylax/actions/workflows/ci.yml)
 
@@ -23,7 +23,7 @@ In 65 seconds, with no sound: the agent writes its P.L.A.T.O.N. record before ac
 ## Get started in five minutes
 
 ```bash
-pip install git+https://github.com/otakuch/phylax@v0.6.0
+pip install git+https://github.com/otakuch/phylax@v0.7.0
 
 phylax init my-agent --level 2 --ci   # creates the agent file, canvas, log and GitHub check
 phylax validate                       # lists what still needs an answer
@@ -43,6 +43,7 @@ phylax explain -C exemples/agent-relance-factures d-2027-0112-007
 | `phylax init` | create the files for a new agent, based on its autonomy level |
 | `phylax validate` | check agent files and write each agent's PLATON sheet |
 | `phylax record` | **the gate**: check and log a decision record before acting |
+| `phylax confirm` | log what happened after the action, or close a mismatch |
 | `phylax verify` | check that the log has not been altered |
 | `phylax check` | check the records in the log |
 | `phylax explain` | explain a decision from its record |
@@ -52,11 +53,11 @@ phylax explain -C exemples/agent-relance-factures d-2027-0112-007
 
 ## Deploy
 
-- **GitHub**: `phylax init --ci`, or the step `uses: otakuch/phylax@v0.6.0` in a workflow.
-- **Docker**: `docker build -t phylax https://github.com/otakuch/phylax.git#v0.6.0`, then `docker run --rm -v "$PWD:/workspace" phylax audit`.
+- **GitHub**: `phylax init --ci`, or the step `uses: otakuch/phylax@v0.7.0` in a workflow.
+- **Docker**: `docker build -t phylax https://github.com/otakuch/phylax.git#v0.7.0`, then `docker run --rm -v "$PWD:/workspace" phylax audit`.
 - **In your code**: `from phylax import gate`. The action runs only if the gate allows it ([runnable example](exemples/integration-python/harnais.py)).
 
-`phylax record` exit codes: **0** logged, execute; **3** logged, do not execute (proposed, refused or escalated); **1** rejected, nothing logged; **2** usage error. Setting an agent to `status: suspended` makes the gate refuse everything. Full guide, in French: [`docs/deploiement.md`](docs/deploiement.md).
+`phylax record` exit codes: **0** logged, execute; **3** logged, do not execute (proposed, refused or escalated); **1** rejected, record to be corrected; **4** rejected on substance, do not retry, alert a human; **2** usage error. Setting an agent to `status: suspended` makes the gate refuse everything. Full guide, in French: [`docs/deploiement.md`](docs/deploiement.md).
 
 ## Skills
 
@@ -143,6 +144,17 @@ Record checks also block dangerous cases:
 
 Details: [`spec/questionnement.md`](spec/questionnement.md) · templates: [`templates/`](templates/).
 
+## The verification loop
+
+Checking before acting is not enough: what actually happened must be checked too.
+
+![The verification loop](docs/illustrations/en/08-boucle-verification.svg)
+
+- **Before**: if the record is badly written, the agent gets the errors and corrects it, three times at most. If it hits a red line or exceeds its permissions, the loop stops and a human is alerted.
+- **After**: the real effect is read back at the source. A mismatch blocks any new action until a named person closes it.
+
+The agent may correct how its record is written, never the facts. And an action is never retried automatically. In code: `from phylax import run_loop`. Details, in French: [`spec/boucle-verification.md`](spec/boucle-verification.md).
+
 ## 2027 trends built in
 
 The profile anticipates five agent trends expected for 2027 (see [`spec/tendances-2027.md`](spec/tendances-2027.md)):
@@ -166,7 +178,7 @@ phylax/        Command and Python library
 skills/        Four skills for AI assistants
 templates/     Templates used by phylax init
 schema/        JSON Schemas for the profile and the decision record
-spec/          Specification: profile, autonomy, questioning, 2027 trends
+spec/          Specification: profile, autonomy, questioning, loop, 2027 trends
 checklist/     The 60 PLATON questions → field or register
 exemples/      Complete level-3 SME agent, and Python integration
 docs/          Deployment guide, illustrations, videos

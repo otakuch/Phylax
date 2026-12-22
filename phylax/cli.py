@@ -8,8 +8,9 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .decisions import cmd_challenge, cmd_check, cmd_explain, load_journal
-from .journal import gate, verify_chain
+from .decisions import (STATUS_LABELS, cmd_challenge, cmd_check, cmd_explain, journal_path, load_journal,
+                        load_verifications, read_journal)
+from .journal import confirm, gate, statuses, verify_chain
 from .scaffold import init, install_skills
 from .validation import PhylaxError, agent_ids, fiche, get, load_agent, validate
 
@@ -58,7 +59,7 @@ def run_validate(root: Path, agent: str | None, write: bool, strict: bool = Fals
 
 
 def run_verify(root: Path, aid: str) -> int:
-    records = load_journal(root, load_agent(root, aid))
+    records = read_journal(journal_path(root, load_agent(root, aid)))
     errors = verify_chain(records)
     for e in errors:
         print(f"    erreur : {e}")
@@ -66,8 +67,28 @@ def run_verify(root: Path, aid: str) -> int:
         print(f"✗ {aid} : journal altéré")
         return 1
     head = records[-1]["chain"]["hash"] if records else "journal vide"
-    print(f"✓ {aid} : {len(records)} dossier(s), chaîne intacte. Dernière empreinte : {head}")
+    print(f"✓ {aid} : {len(records)} ligne(s), chaîne intacte. Dernière empreinte : {head}")
     return 0
+
+
+def run_followup(root: Path, aid: str) -> int:
+    """Chaque action exécutée a-t-elle été vérifiée, et chaque écart traité ?"""
+    meta = load_agent(root, aid)
+    required = get(meta, "platon.runtime.verification_loop.after_action") == "required"
+    checks = load_verifications(root, meta)
+    last, status = statuses(checks), 0
+    executed = [r["decision_id"] for r in load_journal(root, meta) if r.get("outcome") == "executed"]
+    for d in executed:
+        state = last.get(d)
+        if state in ("confirmed", "resolved"):
+            print(f"✓ {d} : {STATUS_LABELS[state].lower()}")
+        else:
+            bad = required or state == "mismatch"
+            print(f"{'✗' if bad else '·'} {d} : {STATUS_LABELS[state].lower() if state else 'aucune vérification consignée'}")
+            status |= bad
+    dropped = sum(c["status"] == "abandoned" for c in checks)
+    print(f"{len(executed)} action(s) exécutée(s), {dropped} demande(s) abandonnée(s) avant l'action")
+    return int(status)
 
 
 def run_audit(root: Path, agent: str | None, strict: bool) -> int:
@@ -83,6 +104,8 @@ def run_audit(root: Path, agent: str | None, strict: bool) -> int:
             status |= run_verify(root, aid)
             print(f"\n== {aid} : dossiers de décision")
             status |= cmd_check(root, aid)
+            print(f"\n== {aid} : vérification après l'action")
+            status |= run_followup(root, aid)
             if challenge.get("challenge_set"):
                 print(f"\n== {aid} : interrogatoire")
                 status |= cmd_challenge(root, aid)
@@ -105,7 +128,10 @@ def run_record(root: Path, aid: str, source: str) -> int:
     for w in v.warnings:
         print(f"    avert. : {w}")
     if not v.recorded:
-        print("✗ Refusé : rien n'est consigné, l'action ne doit pas être exécutée")
+        if v.blocking:
+            print("■ Refusé pour un motif de fond : ne pas réessayer, prévenir un humain")
+            return 4
+        print("✗ Refusé, dossier à corriger : rien n'est consigné, l'action ne doit pas être exécutée")
         return 1
     if v.allowed:
         print(f"✓ Consigné : {record['decision_id']}. L'action peut être exécutée")
@@ -137,6 +163,12 @@ def parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("record", parents=[one], help="porte : contrôler et consigner un dossier avant d'agir")
     p.add_argument("file", nargs="?", default="-", help="fichier JSON (défaut : entrée standard)")
+
+    p = sub.add_parser("confirm", parents=[one], help="consigner ce qui s'est passé après une action")
+    p.add_argument("decision")
+    p.add_argument("-s", "--status", required=True, choices=["confirmed", "mismatch", "unverified", "resolved"])
+    p.add_argument("-e", "--evidence", required=True, help="preuve ou explication")
+    p.add_argument("--by", help="personne qui constate (obligatoire pour resolved)")
 
     sub.add_parser("check", parents=[one], help="contrôler les dossiers du journal")
     sub.add_parser("verify", parents=[one], help="vérifier que le journal n'a pas été modifié")
@@ -171,6 +203,12 @@ def _dispatch(a: argparse.Namespace) -> int:
     aid = _one(root, a.agent)
     if a.cmd == "record":
         return run_record(root, aid, a.file)
+    if a.cmd == "confirm":
+        v = confirm(root, aid, a.decision, a.status, a.evidence, a.by)
+        for e in v.errors:
+            print(f"    erreur : {e}")
+        print(f"✓ Consigné : {a.decision}, {STATUS_LABELS[a.status].lower()}" if v.recorded else "✗ Rien n'est consigné")
+        return 0 if v.recorded else 1
     if a.cmd == "check":
         return cmd_check(root, aid)
     if a.cmd == "verify":

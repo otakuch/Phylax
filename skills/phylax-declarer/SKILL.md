@@ -9,7 +9,7 @@ Objectif : une fiche `AGENT.md` que `phylax validate` accepte, et dont chaque r�
 
 ## Avant de commencer
 
-Vérifie que la commande existe : `phylax --version`. Sinon, propose de l'installer : `pip install git+https://github.com/otakuch/phylax@v0.6.0`.
+Vérifie que la commande existe : `phylax --version`. Sinon, propose de l'installer : `pip install git+https://github.com/otakuch/phylax@v0.7.0`.
 
 ## 1. Fixer le niveau d'autonomie
 

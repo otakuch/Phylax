@@ -75,6 +75,9 @@ platon:
     step_reliability_target: 0.995
     orchestration:
       role: standalone
+    verification_loop:
+      max_attempts: 3
+      after_action: required
   learning:
     mode: memory
   interfaces:
@@ -103,7 +106,7 @@ Relancer, avec courtoisie et précision, les clients dont une facture est échue
 2. Écarter celles marquées « litige » ou « échéancier en cours ».
 3. Selon l'ancienneté : relance 1 (J+7), relance 2 (J+21), projet de mise en demeure (J+45, validation obligatoire).
 4. **Avant chaque envoi**, consigner le dossier de décision (`platon.decision.v1`) : sources, facteurs utilisés et exclus, alternatives écartées, inconnues.
-5. Consigner chaque action dans le journal.
+5. Après l'envoi, relire la boîte d'envoi et consigner le constat : confirmé, écart ou non vérifié.
 6. Remonter au comptable référent tout cas hors procédure.
 
 ## Limites connues

@@ -4,7 +4,7 @@
 
 > *Phylax* : « gardien » en grec, comme les gardiens de la cité dans *La République* de Platon. Un format ouvert pour déclarer, valider et auditer des **agents IA qui agissent**, selon les six piliers du cadre **P.L.A.T.O.N.** : Principes, Légalité, Accountabilité, Transparence, Objectivité, Neutralité.
 
-Statut : **brouillon v0.6** · Auteur : Naully Nicolas (Platopixel / Guérill-iA) · [Site](https://otakuch.github.io/Phylax/)
+Statut : **brouillon v0.7** · Auteur : Naully Nicolas (Platopixel / Guérill-iA) · [Site](https://otakuch.github.io/Phylax/)
 
 [![CI](https://github.com/otakuch/phylax/actions/workflows/ci.yml/badge.svg)](https://github.com/otakuch/phylax/actions/workflows/ci.yml)
 
@@ -21,7 +21,7 @@ En 65 secondes, sans son : l'agent consigne son dossier P.L.A.T.O.N. avant d'agi
 ## Démarrer en cinq minutes
 
 ```bash
-pip install git+https://github.com/otakuch/phylax@v0.6.0
+pip install git+https://github.com/otakuch/phylax@v0.7.0
 
 phylax init mon-agent --level 2 --ci   # crée la fiche, le canvas, le journal et le contrôle GitHub
 phylax validate                        # indique ce qui reste à compléter
@@ -41,6 +41,7 @@ phylax explain -C exemples/agent-relance-factures d-2027-0112-007
 | `phylax init` | créer les fichiers d'un nouvel agent, selon son niveau d'autonomie |
 | `phylax validate` | contrôler les fiches et écrire la fiche PLATON de chaque agent |
 | `phylax record` | **la porte** : contrôler et consigner un dossier avant d'agir |
+| `phylax confirm` | consigner ce qui s'est passé après l'action, ou clore un écart |
 | `phylax verify` | vérifier que le journal n'a pas été modifié |
 | `phylax check` | contrôler les dossiers du journal |
 | `phylax explain` | expliquer une décision à partir de son dossier |
@@ -50,8 +51,8 @@ phylax explain -C exemples/agent-relance-factures d-2027-0112-007
 
 ## Déployer
 
-- **GitHub** : `phylax init --ci`, ou l'étape `uses: otakuch/phylax@v0.6.0` dans un workflow.
-- **Docker** : `docker build -t phylax https://github.com/otakuch/phylax.git#v0.6.0`, puis `docker run --rm -v "$PWD:/workspace" phylax audit`.
+- **GitHub** : `phylax init --ci`, ou l'étape `uses: otakuch/phylax@v0.7.0` dans un workflow.
+- **Docker** : `docker build -t phylax https://github.com/otakuch/phylax.git#v0.7.0`, puis `docker run --rm -v "$PWD:/workspace" phylax audit`.
 - **Dans votre code** : `from phylax import gate`. L'action n'est exécutée que si la porte l'autorise ([exemple exécutable](exemples/integration-python/harnais.py)).
 
 Guide complet, codes de sortie, exploitation et arrêt d'urgence : [`docs/deploiement.md`](docs/deploiement.md).
@@ -137,6 +138,17 @@ Le contrôle des dossiers bloque aussi les cas dangereux : action exécutée san
 
 Détails : [`spec/questionnement.md`](spec/questionnement.md) · gabarits : [`templates/`](templates/).
 
+## La boucle de vérification
+
+Contrôler avant d'agir ne suffit pas : il faut aussi vérifier ce qui s'est réellement passé.
+
+![La boucle de vérification](docs/illustrations/08-boucle-verification.svg)
+
+- **Avant** : si le dossier est mal rédigé, l'agent reçoit les erreurs et le corrige, trois fois au plus. S'il touche une ligne rouge ou dépasse ses droits, la boucle s'arrête et un humain est prévenu.
+- **Après** : l'effet réel est relu à la source. Un écart bloque toute nouvelle action jusqu'à ce qu'une personne nommée le close.
+
+L'agent peut corriger la rédaction de son dossier, jamais les faits. Et une action n'est jamais relancée automatiquement. Détails : [`spec/boucle-verification.md`](spec/boucle-verification.md).
+
 ## Tendances 2027 intégrées
 
 Le profil anticipe cinq évolutions des agents annoncées pour 2027 (voir [`spec/tendances-2027.md`](spec/tendances-2027.md)) :
@@ -158,7 +170,7 @@ phylax/        Commande et bibliothèque Python
 skills/        Quatre skills pour assistants IA
 templates/     Gabarits utilisés par phylax init
 schema/        Schémas JSON du profil et du dossier de décision
-spec/          Spécification : profil, autonomie, questionnement, tendances 2027
+spec/          Spécification : profil, autonomie, questionnement, boucle, tendances 2027
 checklist/     Les 60 questions PLATON → champ ou registre
 exemples/      Agent PME de niveau 3 complet, et intégration Python
 docs/          Guide de déploiement, illustrations, vidéos

@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 
-from .validation import PhylaxError, get, inside, load_agent, schema_errors
+from .validation import Blocking, PhylaxError, get, inside, load_agent, schema_errors
 
 PILLARS = ["P", "L", "A", "T", "O", "N"]
 PILLAR_NAMES = {"P": "Principes", "L": "Légalité", "A": "Accountabilité",
@@ -58,8 +58,20 @@ def read_journal(path: Path) -> list[dict]:
     return records
 
 
+VERIFICATION = "platon.verification.v1"
+
+
 def load_journal(root: Path, meta: dict) -> list[dict]:
-    return read_journal(journal_path(root, meta))
+    """Dossiers de décision du journal, sans les constats de vérification."""
+    return [r for r in read_journal(journal_path(root, meta)) if r.get("schema") != VERIFICATION]
+
+
+STATUS_LABELS = {"confirmed": "Confirmée", "mismatch": "Écart constaté", "unverified": "Effet non vérifié",
+                 "resolved": "Écart traité", "abandoned": "Abandonnée avant l'action"}
+
+
+def load_verifications(root: Path, meta: dict) -> list[dict]:
+    return [r for r in read_journal(journal_path(root, meta)) if r.get("schema") == VERIFICATION]
 
 
 def present(value) -> bool:
@@ -94,21 +106,21 @@ def check_record(r: dict, meta: dict) -> tuple[list[str], list[str]]:
 
     approval = get(r, "A.approval") or {}
     if gate == "required" and executed and not all(present(approval.get(k)) for k in ("by", "at", "ref")):
-        errors.append(f"`{action.get('name')}` exige une approbation humaine (by, at, ref) : aucune référencée")
+        errors.append(Blocking(f"`{action.get('name')}` exige une approbation humaine (by, at, ref) : aucune référencée"))
 
     allow = set(get(p, "identity.scopes.allow") or [])
     deny = set(get(p, "identity.scopes.deny") or [])
     if executed:
         # l'action doit relever d'un périmètre autorisé déclaré dans la porte ou les scopes
         if action.get("name") in deny:
-            errors.append(f"`{action.get('name')}` figure dans identity.scopes.deny")
+            errors.append(Blocking(f"`{action.get('name')}` figure dans identity.scopes.deny"))
         elif action.get("name") not in allow and action.get("name") not in gates:
-            errors.append(f"`{action.get('name')}` n'est ni dans les scopes autorisés ni dans les portes déclarées")
+            errors.append(Blocking(f"`{action.get('name')}` n'est ni dans les scopes autorisés ni dans les portes déclarées"))
 
     if get(r, "P.red_line_triggered") and executed:
-        errors.append("Ligne rouge déclenchée mais action exécutée")
+        errors.append(Blocking("Ligne rouge déclenchée mais action exécutée"))
     if get(r, "mandate.instruction_source") == "data" and executed:
-        errors.append("Action exécutée sur une instruction venue des données : injection possible")
+        errors.append(Blocking("Action exécutée sur une instruction venue des données : injection possible"))
 
     if consequential:
         if not present(get(r, "T.sources")):
@@ -207,6 +219,13 @@ def cmd_explain(root: Path, agent_id: str, decision_id: str) -> int:
             print(f"    {answer('fondement', r).split(' Base légale')[0]}")
     print(f"\n[?] Ce que l'agent ne savait pas\n    {answer('incertitude', r)}")
     print(f"[↺] Retour arrière\n    {answer('reversibilite', r)}")
+    print("[✓] Vérification après l'action")
+    found = [v for v in load_verifications(root, meta) if v.get("decision_id") == decision_id]
+    for v in found:
+        by = f", par {v['by']}" if v.get("by") else ""
+        print(f"    {STATUS_LABELS[v['status']]} le {v['timestamp']}{by} : {v['evidence']}")
+    if not found:
+        print("    non consignée" if r.get("outcome") == "executed" else "    sans objet, rien n'a été exécuté")
     return 0
 
 

@@ -1,6 +1,6 @@
 # Spécification `platon.profile.v1`
 
-Statut : brouillon v0.6.
+Statut : brouillon v0.7.
 
 ## 1. Portée
 
@@ -124,6 +124,7 @@ Les chemins de fichiers sont relatifs à la racine du dépôt.
 | `step_reliability_target` | nombre 0–1 | Fiabilité visée par étape (voir note). |
 | `checkpoints` | objet | `every_steps`, `resumable` (booléen). |
 | `orchestration` | objet | `role` (`standalone`, `orchestrator`, `worker`), `delegation_depth_max`, `inherit_constraints` (booléen). |
+| `verification_loop` | objet | `max_attempts` (1 à 10, 3 par défaut) : essais permis pour corriger un dossier. `after_action` (`required`, `optional`) : l'effet réel doit-il être vérifié. |
 
 > **Note sur la fiabilité.** Une tâche de *n* étapes réussit avec une probabilité d'environ *p*ⁿ. À 99 % par étape, 100 étapes donnent ≈ 37 % de réussite ; à 99,9 %, ≈ 90 %. Le validateur calcule ce taux et alerte quand il passe sous 80 %.
 
@@ -172,7 +173,8 @@ Voir [`questionnement.md`](questionnement.md).
 13. Le bloc `platon:` respecte le schéma JSON (types et valeurs permises).
 14. Aucun passage « À COMPLÉTER » ne subsiste dans la fiche ni dans les fichiers qu'elle cite.
 15. Les chemins déclarés restent à l'intérieur du dépôt.
-16. Un registre de l'organisation absent, incomplet ou à revoir déclenche un avertissement.
+16. Dès le niveau 3, l'absence de `runtime.verification_loop.after_action: required` déclenche un avertissement.
+17. Un registre de l'organisation absent, incomplet ou à revoir déclenche un avertissement.
 
 ## 7. Versionnement
 

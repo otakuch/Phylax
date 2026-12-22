@@ -1,5 +1,15 @@
 # Journal des modifications
 
+## v0.7 (2026-12-22)
+
+- **Boucle de vérification** (`run_loop`, `spec/boucle-verification.md`) : l'agent propose, la porte contrôle, l'agent corrige, l'action a lieu une seule fois, puis son effet réel est vérifié.
+- Constats `platon.verification.v1` dans le journal chaîné ; commande `phylax confirm`.
+- Un écart constaté bloque toute nouvelle action jusqu'à ce qu'une personne nommée le close.
+- `phylax record` distingue un dossier à corriger (code 1) d'un motif de fond à ne pas réessayer (code 4).
+- `phylax audit` signale les actions exécutées dont l'effet n'a pas été vérifié.
+- Champ facultatif `runtime.verification_loop`, ajouté par `phylax init` dès le niveau 2.
+- Origine du projet : Phylax s'inspire de BASE (AI Swiss).
+
 ## v0.6 (2026-12-22)
 
 **Déploiement**

@@ -94,6 +94,8 @@ def _agent_md(agent_id: str, level: int, title: str, review: str) -> str:
                 value = DEFAULTS[f]
                 platon.setdefault(block, {})[f.split(".", 1)[1]] = (
                     value.replace("{id}", agent_id) if isinstance(value, str) else value)
+    if level >= 2:
+        platon.setdefault("runtime", {})["verification_loop"] = {"max_attempts": 3, "after_action": "required"}
     platon["legality"].update(ai_act_role=f"{T} : provider, deployer…", personal_data=True,
                               legal_basis=f"{T} : base légale (ou personal_data: false)")
     meta = {"schema_version": "phylax.resource.v1", "id": agent_id, "type": "agent", "title": title,

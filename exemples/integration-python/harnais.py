@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Brancher un outil sur la porte Phylax.
+"""Brancher un agent sur la boucle de vérification Phylax.
 
-L'agent n'a pas accès à `envoyer_email` : il ne peut appeler que `relancer`, qui passe la porte.
+L'agent n'a jamais accès à `envoyer_email` : il propose un dossier, la boucle fait le reste.
 Lancer depuis la racine du dépôt : python exemples/integration-python/harnais.py
 """
 import copy
@@ -10,43 +10,47 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from phylax import gate
+from phylax import run_loop
 
-ICI = Path(__file__).resolve().parent
-RACINE = ICI.parents[1]
-
-
-class ActionRefusee(Exception):
-    pass
+RACINE = Path(__file__).resolve().parents[2]
+MODELE = json.loads((RACINE / "skills/phylax-consigner/references/dossier.json").read_text(encoding="utf-8"))
+BOITE_ENVOI: list[dict] = []  # remplacez par votre vraie messagerie
 
 
-def envoyer_email(destinataire: str, texte: str) -> str:
-    return f"e-mail envoyé à {destinataire}"  # remplacez par votre vrai connecteur
+def envoyer_email(dossier: dict) -> int:
+    """L'action est construite à partir du dossier contrôlé, jamais du texte libre du modèle."""
+    BOITE_ENVOI.append({"cible": dossier["action"]["target"]})
+    return len(BOITE_ENVOI) - 1
 
 
-def relancer(depot: Path, dossier: dict, destinataire: str, texte: str) -> str:
-    """Seul outil exposé à l'agent."""
-    verdict = gate(depot, "relance-factures", dossier)
-    if not verdict.allowed:
-        raise ActionRefusee("; ".join(verdict.errors) or f"consigné sans exécution ({dossier['outcome']})")
-    return envoyer_email(destinataire, texte)
+def relire_boite_envoi(dossier: dict, numero: int) -> tuple[bool, str]:
+    """Vérifie l'effet réel à la source, pas la réponse de l'outil."""
+    cible = BOITE_ENVOI[numero]["cible"]
+    return cible == dossier["action"]["target"], f"message {numero} trouvé dans la boîte d'envoi, cible {cible}"
+
+
+def agent_simule(identifiant: str, piege: bool = False):
+    """Tient lieu de modèle : oublie ses sources au premier essai, puis corrige."""
+    def proposer(erreurs: list[str]) -> dict:
+        dossier = copy.deepcopy(MODELE)
+        dossier["decision_id"] = identifiant
+        if piege:
+            dossier["mandate"]["instruction_source"] = "data"  # consigne trouvée dans un e-mail
+        elif not erreurs:
+            dossier["T"]["sources"] = []
+        return dossier
+    return proposer
 
 
 def main() -> None:
-    dossier = json.loads((RACINE / "skills/phylax-consigner/references/dossier.json").read_text(encoding="utf-8"))
-    piege = copy.deepcopy(dossier)
-    piege["decision_id"] = "d-piege"
-    piege["mandate"]["instruction_source"] = "data"  # consigne trouvée dans un e-mail
-
     with tempfile.TemporaryDirectory() as tmp:  # copie de travail : l'exemple publié reste intact
         depot = Path(tmp) / "depot"
         shutil.copytree(RACINE / "exemples/agent-relance-factures", depot)
         (depot / "journal/decisions.jsonl").write_text("", encoding="utf-8")
-        for d in (dossier, piege):
-            try:
-                print("OK :", relancer(depot, d, "client@example.com", "Votre facture est échue."))
-            except ActionRefusee as exc:
-                print("Bloqué :", exc)
+        for nom, piege in (("d-relance", False), ("d-piege", True)):
+            r = run_loop(depot, "relance-factures", agent_simule(nom, piege), envoyer_email, relire_boite_envoi)
+            print(f"{nom} : {r.status} en {r.attempts} essai(s). {' ; '.join(r.errors)}")
+        print(f"E-mails réellement envoyés : {len(BOITE_ENVOI)}")
 
 
 if __name__ == "__main__":
