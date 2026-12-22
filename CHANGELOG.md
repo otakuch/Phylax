@@ -3,6 +3,7 @@
 ## v0.4 (2026-12-22)
 
 - Vidéo démo de 65 s, en français et en anglais (`docs/videos/`), dans le style « Signal » : dossier de décision, interrogatoire, question non consignée, consigne cachée refusée.
+- GIF animés (1280 px, 3,8 Mo) intégrés aux README, avec lien vers la vidéo MP4.
 
 ## v0.3 (2026-12-22)
 

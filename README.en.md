@@ -14,9 +14,9 @@ The specification, templates and examples are written in French. This page and i
 
 ## Demo video
 
-[![Demo video: an agent fills in its decision record, then gets interrogated (65 s)](docs/videos/poster-en.png)](docs/videos/phylax-demo-en.mp4)
+[![Demo video: an agent fills in its decision record, then gets interrogated (65 s)](docs/videos/phylax-demo-en.gif)](docs/videos/phylax-demo-en.mp4)
 
-In 65 seconds, with no sound: the agent writes its P.L.A.T.O.N. record before acting, answers the interrogation from that record, fails on an unrecorded question, and refuses an instruction hidden in an email. [Download the video (MP4)](docs/videos/phylax-demo-en.mp4).
+In 65 seconds, with no sound: the agent writes its P.L.A.T.O.N. record before acting, answers the interrogation from that record, fails on an unrecorded question, and refuses an instruction hidden in an email. Click the animation to open the full-quality video ([MP4](docs/videos/phylax-demo-en.mp4)).
 
 ## Why this profile
 
@@ -121,7 +121,7 @@ templates/
 checklist/
   platon-60-questions.md    The 60 PLATON questions → field or register
 docs/illustrations/         README diagrams (SVG; English versions in en/)
-docs/videos/                Demo video, French and English (MP4), with posters
+docs/videos/                Demo video, French and English (MP4 and animated GIF)
 tools/
   platon_validate.py        Validator + PLATON sheet generation
   platon_challenge.py       Record checks, explanation, interrogation
