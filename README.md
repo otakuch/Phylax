@@ -4,11 +4,17 @@
 
 > *Phylax* : « gardien » en grec, comme les gardiens de la cité dans *La République* de Platon. Un profil d'extension de [BASE](https://github.com/ai-swiss/base) pour déclarer, valider et auditer des **agents IA qui agissent**, selon les six piliers du cadre **P.L.A.T.O.N.** : Principes, Légalité, Accountabilité, Transparence, Objectivité, Neutralité.
 
-Statut : **brouillon v0.3** · Auteur : Naully Nicolas (Platopixel / Guérill-iA) · Proposition indépendante, non affiliée à AI Swiss.
+Statut : **brouillon v0.4** · Auteur : Naully Nicolas (Platopixel / Guérill-iA) · Proposition indépendante, non affiliée à AI Swiss.
 
 ---
 
 ![Comment fonctionne Phylax](docs/illustrations/01-architecture.svg)
+
+## Vidéo démo
+
+[![Vidéo démo : un agent remplit son dossier de décision, puis se fait interroger (65 s)](docs/videos/poster-fr.png)](docs/videos/phylax-demo-fr.mp4)
+
+En 65 secondes, sans son : l'agent consigne son dossier P.L.A.T.O.N. avant d'agir, répond à l'interrogatoire depuis ce dossier, échoue sur une question non consignée et refuse une consigne cachée dans un e-mail. [Télécharger la vidéo (MP4)](docs/videos/phylax-demo-fr.mp4).
 
 ## Pourquoi ce profil
 
@@ -107,6 +113,7 @@ templates/
 checklist/
   platon-60-questions.md    Les 60 questions PLATON → champ ou registre
 docs/illustrations/       Schémas SVG du README
+docs/videos/              Vidéo démo FR et EN (MP4) et aperçus
 tools/
   platon_validate.py        Validateur + génération de la fiche PLATON
   platon_challenge.py       Contrôle des dossiers, explication, interrogatoire

@@ -4,13 +4,19 @@
 
 > *Phylax* is Greek for "guardian", after the guardians of the city in Plato's *Republic*. Phylax is an extension profile for [BASE](https://github.com/ai-swiss/base) to declare, validate and audit **AI agents that act**, along the six pillars of the **P.L.A.T.O.N.** framework: Principles, Legality, Accountability, Transparency, Objectivity, Neutrality.
 
-Status: **draft v0.3** · Author: Naully Nicolas (Platopixel / Guérill-iA) · Independent proposal, not affiliated with AI Swiss.
+Status: **draft v0.4** · Author: Naully Nicolas (Platopixel / Guérill-iA) · Independent proposal, not affiliated with AI Swiss.
 
 The specification, templates and examples are written in French. This page and its illustrations are in English.
 
 ---
 
 ![How Phylax works](docs/illustrations/en/01-architecture.svg)
+
+## Demo video
+
+[![Demo video: an agent fills in its decision record, then gets interrogated (65 s)](docs/videos/poster-en.png)](docs/videos/phylax-demo-en.mp4)
+
+In 65 seconds, with no sound: the agent writes its P.L.A.T.O.N. record before acting, answers the interrogation from that record, fails on an unrecorded question, and refuses an instruction hidden in an email. [Download the video (MP4)](docs/videos/phylax-demo-en.mp4).
 
 ## Why this profile
 
@@ -115,6 +121,7 @@ templates/
 checklist/
   platon-60-questions.md    The 60 PLATON questions → field or register
 docs/illustrations/         README diagrams (SVG; English versions in en/)
+docs/videos/                Demo video, French and English (MP4), with posters
 tools/
   platon_validate.py        Validator + PLATON sheet generation
   platon_challenge.py       Record checks, explanation, interrogation

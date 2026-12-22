@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## v0.4 (2026-12-22)
+
+- Vidéo démo de 65 s, en français et en anglais (`docs/videos/`), dans le style « Signal » : dossier de décision, interrogatoire, question non consignée, consigne cachée refusée.
+
 ## v0.3 (2026-12-22)
 
 - **Questionnement en trois temps** (`spec/questionnement.md`) : canvas PlatoPlay, dossier de décision, interrogatoire.
