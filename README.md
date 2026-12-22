@@ -67,6 +67,12 @@ Le dossier [`skills/`](skills/README.md) apprend à un assistant IA à appliquer
 | [`phylax-interroger`](skills/phylax-interroger/SKILL.md) | explique ou conteste une décision, à partir du seul dossier |
 | [`phylax-auditer`](skills/phylax-auditer/SKILL.md) | mène une revue et rédige les constats |
 
+## Origine
+
+Phylax s'inspire de [BASE](https://github.com/ai-swiss/base), le cadre ouvert porté par AI Swiss, qui décrit dans des fichiers simples et versionnés la façon dont une IA doit travailler avec nous. J'ai voulu développer ce concept pour les **agents IA**, ceux qui agissent, en le croisant avec le cadre P.L.A.T.O.N. : niveaux d'autonomie, porte avant l'action, dossier de décision, interrogatoire.
+
+Phylax est un projet indépendant, avec son propre format et son propre code. Il n'est ni affilié à AI Swiss, ni validé par elle.
+
 ## Pourquoi ce profil
 
 Une IA qui **conseille** se gouverne surtout par ses consignes. Un agent, lui, **agit** : il appelle des outils avec effets de bord, enchaîne des dizaines d'étapes, délègue à d'autres agents, tourne parfois des heures sans surveillance. Les questions de gouvernance changent de nature :

@@ -69,6 +69,12 @@ The [`skills/`](skills/README.md) folder teaches an AI assistant to apply Phylax
 | [`phylax-interroger`](skills/phylax-interroger/SKILL.md) | explains or challenges a decision, from the record only |
 | [`phylax-auditer`](skills/phylax-auditer/SKILL.md) | runs a review and writes up the findings |
 
+## Origins
+
+Phylax is inspired by [BASE](https://github.com/ai-swiss/base), the open framework backed by AI Swiss that describes, in plain versioned files, how an AI should work with us. I wanted to develop that concept for **AI agents**, the ones that act, by combining it with the P.L.A.T.O.N. framework: autonomy levels, a gate before each action, decision records, interrogation.
+
+Phylax is an independent project with its own format and code. It is neither affiliated with nor endorsed by AI Swiss.
+
 ## Why this profile
 
 An AI that **advises** is governed mostly through its instructions. An agent **acts**. It calls tools with side effects, chains dozens of steps, delegates to other agents and sometimes runs for hours unattended. The governance questions change:

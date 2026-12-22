@@ -7,4 +7,6 @@
 
 Textes complets : [`LICENSE`](LICENSE) (Apache-2.0) et https://creativecommons.org/licenses/by/4.0/legalcode.fr
 
+Phylax s'inspire du concept de [BASE](https://github.com/ai-swiss/base) (AI Swiss) sans en reprendre le code.
+
 Attribution suggérée : « Phylax, Naully Nicolas (Platopixel), CC BY 4.0 ».
