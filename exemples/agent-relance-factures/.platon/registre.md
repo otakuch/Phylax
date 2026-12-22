@@ -1,5 +1,5 @@
 ---
-schema_version: base.resource.v1
+schema_version: phylax.resource.v1
 id: registre-platon
 type: document
 description: "Registre PLATON de l'organisation : réponses de niveau organisation à la checklist."

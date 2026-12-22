@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/otakuch/phylax/schema/platon.profile.v1.schema.json",
   "title": "Bloc platon: du profil platon.profile.v1",
-  "description": "Structure du bloc platon: ajouté au front matter d'une ressource BASE de type agent. Les exigences par niveau d'autonomie et les règles conditionnelles sont appliquées par tools/platon_validate.py.",
+  "description": "Structure du bloc platon: ajouté à l'en-tête (phylax.resource.v1) d'une fiche de type agent. Les exigences par niveau d'autonomie et les règles conditionnelles sont appliquées par tools/platon_validate.py.",
   "type": "object",
   "required": [
     "profile",

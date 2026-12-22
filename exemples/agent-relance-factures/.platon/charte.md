@@ -1,5 +1,5 @@
 ---
-schema_version: base.resource.v1
+schema_version: phylax.resource.v1
 id: charte-ethique
 type: document
 description: "Charte éthique de l'entreprise pour l'usage des agents IA."

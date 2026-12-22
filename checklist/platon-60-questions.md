@@ -37,7 +37,7 @@ Le validateur produit une fiche par agent ; les questions « Org » sont vérifi
 | L5 | Les équipes sont-elles formées ? | Org | registre § Formation |
 | L6 | Comment la conformité est-elle documentée et suivie ? | Agent | fiche PLATON générée |
 | L7 | Plan d'action en cas de non-conformité ? | Org | registre § Incidents |
-| L8 | Comment la légalité influence-t-elle les choix techniques ? | Agent | `legality.personal_data`, `confidential` (BASE) |
+| L8 | Comment la légalité influence-t-elle les choix techniques ? | Agent | `legality.personal_data`, `confidential` (en-tête) |
 | L9 | Comment intègre-t-on les conseils juridiques ? | Org | registre § Expertise |
 | L10 | Partenariats avec des experts juridiques ? | Org | registre § Expertise |
 
@@ -60,14 +60,14 @@ Le validateur produit une fiche par agent ; les questions « Org » sont vérifi
 
 | # | Question | Niveau | Destination |
 |---|---|---|---|
-| T1 | Comment explique-t-on le fonctionnement aux utilisateurs ? | Agent | `transparency.disclosure`, `description` (BASE) |
+| T1 | Comment explique-t-on le fonctionnement aux utilisateurs ? | Agent | `transparency.disclosure`, `description` (en-tête) |
 | T2 | Les utilisateurs comprennent-ils les décisions ? | Agent | `transparency.explanation` |
 | T3 | Mécanismes d'audit et de révision ? | Agent | `transparency.trace` |
 | T4 | Transparence du traitement des données ? | Agent | `objectivity.data_provenance` |
 | T5 | Documentation accessible et compréhensible ? | Agent | corps Markdown de `AGENT.md` |
 | T6 | Gestion des demandes d'explication ? | Org | registre § Parties prenantes |
-| T7 | Critères de décision clairement définis ? | Agent | corps de `AGENT.md` + process BASE |
-| T8 | Limites à la transparence pour raisons de sécurité ? | Agent | `confidential` (BASE) |
+| T7 | Critères de décision clairement définis ? | Agent | corps de `AGENT.md` (étapes) |
+| T8 | Limites à la transparence pour raisons de sécurité ? | Agent | `confidential` (en-tête) |
 | T9 | Effet sur la confiance des utilisateurs ? | Org | registre § Parties prenantes |
 | T10 | Réaction en cas de lacunes ? | Org | registre § Incidents |
 
@@ -80,10 +80,10 @@ Le validateur produit une fiche par agent ; les questions « Org » sont vérifi
 | O3 | Comment corrige-t-on les biais identifiés ? | Agent | `learning.update_gate` |
 | O4 | Données d'entraînement diversifiées et représentatives ? | Agent | `objectivity.data_provenance` |
 | O5 | Comment les biais sont-ils communiqués aux utilisateurs ? | Agent | corps de `AGENT.md` § Limites connues |
-| O6 | Audit régulier de l'objectivité ? | Agent | `review_by` (BASE) + `eval_set` |
+| O6 | Audit régulier de l'objectivité ? | Agent | `review_by` (en-tête) + `eval_set` |
 | O7 | Influence des retours utilisateurs ? | Org | registre § Parties prenantes |
-| O8 | Critères réévalués régulièrement ? | Agent | `review_by` (BASE) |
-| O9 | Intégration dans le cycle de vie ? | Agent | `learning`, `status` (BASE) |
+| O8 | Critères réévalués régulièrement ? | Agent | `review_by` (en-tête) |
+| O9 | Intégration dans le cycle de vie ? | Agent | `learning`, `status` (en-tête) |
 | O10 | Mesures en cas de non-respect ? | Agent | `accountability.incident_process` |
 
 ## N : Neutralité

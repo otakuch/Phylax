@@ -3,7 +3,7 @@
 """Validateur de référence du profil platon.profile.v1.
 
 Usage :
-    python3 tools/platon_validate.py <racine-BASE> [--no-fiche]
+    python3 tools/platon_validate.py <racine-du-depot> [--no-fiche]
 
 Lit chaque .ai/agents/<id>/AGENT.md, vérifie le bloc `platon:` selon le niveau
 d'autonomie et les règles conditionnelles, puis écrit FICHE-PLATON.md à côté
@@ -98,7 +98,9 @@ def validate(meta: dict, root: Path) -> tuple[list[str], list[str], dict]:
 
     for key in ("schema_version", "id", "type", "description"):
         if is_empty(meta.get(key)):
-            errors.append(f"Champ BASE obligatoire manquant : `{key}`")
+            errors.append(f"Champ d'en-tête obligatoire manquant : `{key}`")
+    if meta.get("schema_version") not in (None, "phylax.resource.v1"):
+        errors.append("`schema_version` doit valoir `phylax.resource.v1`")
     if meta.get("type") != "agent":
         errors.append("Le profil PLATON s'applique aux ressources `type: agent`")
 

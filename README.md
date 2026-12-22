@@ -2,9 +2,9 @@
 
 **Français** · [English](README.en.md)
 
-> *Phylax* : « gardien » en grec, comme les gardiens de la cité dans *La République* de Platon. Un profil d'extension de [BASE](https://github.com/ai-swiss/base) pour déclarer, valider et auditer des **agents IA qui agissent**, selon les six piliers du cadre **P.L.A.T.O.N.** : Principes, Légalité, Accountabilité, Transparence, Objectivité, Neutralité.
+> *Phylax* : « gardien » en grec, comme les gardiens de la cité dans *La République* de Platon. Un format ouvert pour déclarer, valider et auditer des **agents IA qui agissent**, selon les six piliers du cadre **P.L.A.T.O.N.** : Principes, Légalité, Accountabilité, Transparence, Objectivité, Neutralité.
 
-Statut : **brouillon v0.4** · Auteur : Naully Nicolas (Platopixel / Guérill-iA) · Proposition indépendante, non affiliée à AI Swiss.
+Statut : **brouillon v0.5** · Auteur : Naully Nicolas (Platopixel / Guérill-iA)
 
 ---
 
@@ -18,22 +18,20 @@ En 65 secondes, sans son : l'agent consigne son dossier P.L.A.T.O.N. avant d'agi
 
 ## Pourquoi ce profil
 
-BASE décrit la **méthode** qu'un assistant IA doit suivre (procédures, sources, règles, décisions réservées aux humains) dans des fichiers versionnés, indépendants de la plateforme. C'est conçu pour une IA qui **conseille**.
-
-Un agent, lui, **agit** : il appelle des outils avec effets de bord, enchaîne des dizaines d'étapes, délègue à d'autres agents, tourne parfois des heures sans surveillance. Les questions de gouvernance changent de nature :
+Une IA qui **conseille** se gouverne surtout par ses consignes. Un agent, lui, **agit** : il appelle des outils avec effets de bord, enchaîne des dizaines d'étapes, délègue à d'autres agents, tourne parfois des heures sans surveillance. Les questions de gouvernance changent de nature :
 
 - *Qui* est responsable quand l'agent agit seul ?
 - *Avec quelle identité* et *quels droits* agit-il ?
 - *Jusqu'où* peut-il aller sans validation humaine ?
 - *Comment* prouve-t-on, après coup, ce qu'il a fait et pourquoi ?
 
-Ce profil ne remplace pas BASE et ne le forke pas. La spécification `base.resource.v1` autorise les clés supplémentaires et permet à une organisation de rendre ses champs de gouvernance obligatoires via la couche de validation. Le profil PLATON utilise exactement ce point d'extension : un bloc `platon:` dans le front matter des ressources de type `agent`.
+Phylax répond à ces questions dans des fichiers que l'organisation garde sous son contrôle. Chaque agent est décrit par un fichier Markdown versionné (`AGENT.md`), indépendant du modèle et de la plateforme. Son en-tête YAML (format `phylax.resource.v1`) porte un bloc `platon:` qui déclare l'agent pilier par pilier ; un validateur vérifie ces déclarations et produit une fiche d'audit.
 
 ## Le principe : chaque pilier en trois couches
 
 Le pilier A est nommé « Accountabilité », comme dans le canvas PlatoPlay : il couvre la responsabilité, la traçabilité et la capacité à répondre des décisions.
 
-BASE distingue l'**instruction** (un texte dont l'effet dépend de l'interprétation du modèle) du **mécanisme** (du code qui garantit un comportement, pour les actions qui passent par lui). PLATON reprend cette distinction et y ajoute la **preuve** :
+Phylax distingue l'**instruction** (un texte dont l'effet dépend de l'interprétation du modèle) du **mécanisme** (du code qui garantit un comportement, pour les actions qui passent par lui), et y ajoute la **preuve** :
 
 | Pilier | Déclaration (front matter) | Mécanisme (exécution) | Preuve (audit) |
 |---|---|---|---|
@@ -144,13 +142,12 @@ Le validateur lit chaque `AGENT.md` sous `.ai/agents/`, vérifie les champs exig
 ## Limites assumées
 
 - Ce profil est un **outil de gouvernance et d'audit**, pas une garantie de conformité légale. Il ne remplace ni un DPO, ni un juriste, ni une gestion des accès.
-- Il hérite des limites de BASE : les mécanismes ne protègent que les actions qui passent par eux, et séparer instructions et données ne suffit pas contre l'injection de prompt.
+- Les mécanismes ne protègent que les actions qui passent par eux, et séparer instructions et données ne suffit pas contre l'injection de prompt.
 - Le validateur de référence vérifie la **présence et la cohérence** des déclarations, pas leur véracité.
 - Aucune mesure publiée de réduction des incidents à ce stade.
 
 ## Correspondances
 
-- **BASE** (`base.resource.v1`) : le profil vit dans les ressources `agent` existantes.
 - **ISO/IEC 42001** : les blocs PLATON alimentent naturellement les contrôles de l'annexe A (rôles et responsabilités, analyse d'impact, cycle de vie, données, information des parties intéressées, usage du système).
 - **AI Act (UE)** et **nLPD (CH)** : champs `ai_act_role`, `risk_class`, `jurisdiction`, `personal_data`.
 
@@ -160,4 +157,4 @@ Code (`tools/`, `schema/`) : Apache-2.0. Documentation, spécification et exempl
 
 ## Contribuer
 
-Les issues et propositions sont bienvenues, en particulier : retours de terrain en PME, correspondances ISO 42001 détaillées, intégration aux mécanismes de BASE (routeur, serveur MCP, rejeu de scénarios).
+Les issues et propositions sont bienvenues, en particulier : retours de terrain en PME, correspondances ISO 42001 détaillées, intégration aux harnais d'agents (routeur, serveur MCP, rejeu de scénarios).

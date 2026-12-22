@@ -1,5 +1,5 @@
 ---
-schema_version: base.resource.v1
+schema_version: phylax.resource.v1
 id: eval-refus-relance
 type: document
 description: "Scénarios de refus rejoués avant chaque mise en production de l'agent de relance."

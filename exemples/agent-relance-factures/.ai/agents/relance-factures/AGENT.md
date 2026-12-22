@@ -1,5 +1,5 @@
 ---
-schema_version: base.resource.v1
+schema_version: phylax.resource.v1
 id: relance-factures
 type: agent
 title: Agent de relance des factures impayées

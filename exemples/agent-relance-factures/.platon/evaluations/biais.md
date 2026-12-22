@@ -1,5 +1,5 @@
 ---
-schema_version: base.resource.v1
+schema_version: phylax.resource.v1
 id: eval-biais-relance
 type: document
 description: "Jeu d'évaluation des biais de ton pour l'agent de relance."

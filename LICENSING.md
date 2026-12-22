@@ -8,5 +8,3 @@
 Textes complets : https://www.apache.org/licenses/LICENSE-2.0 et https://creativecommons.org/licenses/by/4.0/legalcode.fr
 
 Attribution suggérée : « Phylax, Naully Nicolas (Platopixel), CC BY 4.0 ».
-
-Ce profil étend [BASE](https://github.com/ai-swiss/base) (AI Swiss), publié sous les mêmes licences ; il n'en reprend pas le code.

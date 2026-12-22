@@ -1,5 +1,5 @@
 ---
-schema_version: base.resource.v1
+schema_version: phylax.resource.v1
 id: consigne-explicabilite
 type: competence
 description: "Consigne commune : produire un dossier de décision platon.decision.v1 avant toute action conséquente."

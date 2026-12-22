@@ -1,5 +1,5 @@
 ---
-schema_version: base.resource.v1
+schema_version: phylax.resource.v1
 id: canvas-relance-factures
 type: document
 description: "Canvas P.L.A.T.O.N. de l'agent de relance des factures : réponses de conception, pilier par pilier."

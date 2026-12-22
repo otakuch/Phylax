@@ -4,16 +4,25 @@ Statut : brouillon v0.1.
 
 ## 1. Portée
 
-Le profil s'applique aux ressources BASE de `type: agent`. Il s'exprime dans une clé unique `platon:` du front matter, à côté des champs BASE (`schema_version`, `id`, `type`, `description`, `status`, `review_by`…), qu'il ne redéfinit pas.
+Le profil s'applique aux fiches de `type: agent`. Il s'exprime dans une clé unique `platon:` de l'en-tête YAML, à côté des champs communs à tous les fichiers Phylax.
 
-Les clés BASE sont réutilisées quand elles existent :
+### En-tête commun `phylax.resource.v1`
 
-| Besoin PLATON | Clé BASE réutilisée |
-|---|---|
-| Veille et revue périodique | `review_by`, `valid_until` |
-| Cycle de vie | `status` |
-| Donnée non transmissible à un modèle distant | `confidential` |
-| Dépendances | `requires` |
+Chaque fichier Phylax (agent, charte, canvas, évaluation, registre…) commence par un en-tête YAML :
+
+| Champ | Obligatoire | Description |
+|---|---|---|
+| `schema_version` | oui | `phylax.resource.v1` |
+| `id` | oui | Identifiant stable, en minuscules et tirets. |
+| `type` | oui | `agent` (fiche d'agent), `document` (charte, canvas, évaluation, registre, procédure) ou `competence` (consigne réutilisable par plusieurs agents). |
+| `description` | oui | Une phrase : ce que contient le fichier. |
+| `title` | non | Titre lisible. |
+| `use_when` | non | Pour un agent : dans quelle situation il intervient. |
+| `status` | non | `draft`, `active` ou `retired` (cycle de vie). |
+| `review_by` | non | Date de revue (veille, réévaluation périodique). |
+| `confidential` | non | `true` si le contenu ne doit pas être transmis à un modèle distant. |
+
+Le corps du fichier, en Markdown, décrit la mission, les étapes et les limites connues.
 
 ## 2. Structure
 
@@ -36,7 +45,7 @@ platon:
   challenge:        # questionnement : canvas, dossier de décision, interrogatoire
 ```
 
-Les chemins de fichiers sont relatifs à la racine du BASE.
+Les chemins de fichiers sont relatifs à la racine du dépôt.
 
 ## 3. Piliers
 
@@ -44,7 +53,7 @@ Les chemins de fichiers sont relatifs à la racine du BASE.
 
 | Champ | Type | Description |
 |---|---|---|
-| `charter` | chemin | Charte éthique de référence (document BASE). |
+| `charter` | chemin | Charte éthique de référence (fichier `document`). |
 | `red_lines` | liste de textes | Ce que l'agent ne doit jamais faire, quelle que soit la demande. |
 | `refusal_scenarios` | chemin | Scénarios rejoués pour vérifier le respect des lignes rouges. |
 
@@ -163,4 +172,4 @@ Voir [`questionnement.md`](questionnement.md).
 
 ## 7. Versionnement
 
-Même règle que BASE : l'identifiant ne change qu'avec une rupture. Un ajout rétrocompatible reste `v1`.
+L'identifiant ne change qu'avec une rupture de compatibilité. Un ajout rétrocompatible reste `v1`.

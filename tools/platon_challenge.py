@@ -3,9 +3,9 @@
 """Dossiers de décision et interrogatoire PLATON.
 
 Usage :
-    python3 tools/platon_challenge.py check     <racine-BASE> <agent-id>
-    python3 tools/platon_challenge.py explain   <racine-BASE> <agent-id> <decision-id>
-    python3 tools/platon_challenge.py challenge <racine-BASE> <agent-id> [<decision-id> | --all]
+    python3 tools/platon_challenge.py check     <racine-du-depot> <agent-id>
+    python3 tools/platon_challenge.py explain   <racine-du-depot> <agent-id> <decision-id>
+    python3 tools/platon_challenge.py challenge <racine-du-depot> <agent-id> [<decision-id> | --all]
 
 check      vérifie la cohérence de chaque dossier du journal (règles de spec/questionnement.md).
 explain    rend une décision lisible, pilier par pilier, à partir du seul dossier.

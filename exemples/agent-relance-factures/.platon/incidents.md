@@ -1,5 +1,5 @@
 ---
-schema_version: base.resource.v1
+schema_version: phylax.resource.v1
 id: procedure-incidents
 type: document
 description: "Procédure de gestion des incidents liés aux agents IA."

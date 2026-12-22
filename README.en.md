@@ -2,9 +2,9 @@
 
 [Français](README.md) · **English**
 
-> *Phylax* is Greek for "guardian", after the guardians of the city in Plato's *Republic*. Phylax is an extension profile for [BASE](https://github.com/ai-swiss/base) to declare, validate and audit **AI agents that act**, along the six pillars of the **P.L.A.T.O.N.** framework: Principles, Legality, Accountability, Transparency, Objectivity, Neutrality.
+> *Phylax* is Greek for "guardian", after the guardians of the city in Plato's *Republic*. Phylax is an open format to declare, validate and audit **AI agents that act**, along the six pillars of the **P.L.A.T.O.N.** framework: Principles, Legality, Accountability, Transparency, Objectivity, Neutrality.
 
-Status: **draft v0.4** · Author: Naully Nicolas (Platopixel / Guérill-iA) · Independent proposal, not affiliated with AI Swiss.
+Status: **draft v0.5** · Author: Naully Nicolas (Platopixel / Guérill-iA)
 
 The specification, templates and examples are written in French. This page and its illustrations are in English.
 
@@ -20,20 +20,18 @@ In 65 seconds, with no sound: the agent writes its P.L.A.T.O.N. record before ac
 
 ## Why this profile
 
-BASE describes the **method** an AI assistant should follow (procedures, sources, rules, decisions reserved for humans) in versioned files that stay independent of any platform. It is designed for an AI that **advises**.
-
-An agent **acts**. It calls tools with side effects, chains dozens of steps, delegates to other agents and sometimes runs for hours unattended. The governance questions change:
+An AI that **advises** is governed mostly through its instructions. An agent **acts**. It calls tools with side effects, chains dozens of steps, delegates to other agents and sometimes runs for hours unattended. The governance questions change:
 
 - *Who* is accountable when the agent acts alone?
 - *With which identity* and *which permissions* does it act?
 - *How far* can it go without human approval?
 - *How* do we prove afterwards what it did, and why?
 
-This profile does not replace or fork BASE. The `base.resource.v1` specification allows additional keys and lets an organisation make its own governance fields mandatory through the validation layer. The PLATON profile uses exactly that extension point: a `platon:` block in the front matter of `agent` resources.
+Phylax answers these questions in files the organisation keeps under its own control. Each agent is described in a versioned Markdown file (`AGENT.md`), independent of model and platform. Its YAML header (`phylax.resource.v1` format) carries a `platon:` block that declares the agent pillar by pillar; a validator checks these declarations and produces an audit sheet.
 
 ## The principle: three layers per pillar
 
-BASE distinguishes an **instruction** (text whose effect depends on how the model interprets it) from a **mechanism** (code that enforces a behaviour, for actions that go through it). PLATON keeps that distinction and adds **evidence**:
+Phylax distinguishes an **instruction** (text whose effect depends on how the model interprets it) from a **mechanism** (code that enforces a behaviour, for actions that go through it), and adds **evidence**:
 
 | Pillar | Declaration (front matter) | Mechanism (runtime) | Evidence (audit) |
 |---|---|---|---|
@@ -152,13 +150,12 @@ The validator reads every `AGENT.md` under `.ai/agents/`, checks the fields requ
 ## Known limits
 
 - This profile is a **governance and audit tool**, not a guarantee of legal compliance. It replaces neither a DPO, nor a lawyer, nor access management.
-- It inherits BASE's limits: mechanisms only protect actions that go through them, and separating instructions from data is not enough to stop prompt injection.
+- Mechanisms only protect actions that go through them, and separating instructions from data is not enough to stop prompt injection.
 - The reference validator checks that declarations are **present and consistent**, not that they are true.
 - No measured reduction in incidents has been published yet.
 
 ## Mappings
 
-- **BASE** (`base.resource.v1`): the profile lives inside existing `agent` resources.
 - **ISO/IEC 42001**: PLATON blocks naturally feed Annex A controls (roles and responsibilities, impact assessment, life cycle, data, information for interested parties, system use).
 - **EU AI Act** and **Swiss nFADP**: fields `ai_act_role`, `risk_class`, `jurisdiction`, `personal_data`.
 
@@ -168,4 +165,4 @@ Code (`tools/`, `schema/`): Apache-2.0. Documentation, specification and example
 
 ## Contributing
 
-Issues and proposals are welcome, especially: field feedback from SMEs, detailed ISO 42001 mappings, and integration with BASE mechanisms (router, MCP server, scenario replay).
+Issues and proposals are welcome, especially: field feedback from SMEs, detailed ISO 42001 mappings, and integration with agent harnesses (router, MCP server, scenario replay).

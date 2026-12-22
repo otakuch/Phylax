@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## v0.5 (2026-12-22)
+
+- Phylax devient un format autonome : en-tête commun `phylax.resource.v1` (spécifié dans `spec/platon.profile.v1.md`), vérifié par le validateur.
+- Retrait de toute référence à un cadre tiers dans la documentation, les outils, les exemples et l'illustration d'architecture.
+
 ## v0.4 (2026-12-22)
 
 - Vidéo démo de 65 s, en français et en anglais (`docs/videos/`), dans le style « Signal » : dossier de décision, interrogatoire, question non consignée, consigne cachée refusée.
