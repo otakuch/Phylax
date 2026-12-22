@@ -7,16 +7,16 @@ Quatre étapes, chacune utile seule : déclarer un agent, contrôler le dépôt 
 Python 3.10 ou plus récent :
 
 ```bash
-pip install git+https://github.com/otakuch/phylax@v0.6.0
+pip install git+https://github.com/otakuch/phylax
 phylax --version
 ```
 
-Cette commande installe une version figée. Pour suivre le développement, retirez `@v0.6.0`.
+Pour figer une version, ajoutez l'identifiant d'un commit : `pip install git+https://github.com/otakuch/phylax@<commit>`.
 
 Sans Python, avec Docker :
 
 ```bash
-docker build -t phylax https://github.com/otakuch/phylax.git#v0.6.0
+docker build -t phylax https://github.com/otakuch/phylax.git
 docker run --rm -v "$PWD:/workspace" phylax audit
 ```
 
@@ -45,7 +45,7 @@ La validation échoue tant qu'une réponse manque. Quand tout est vert, le respo
 L'option `--ci` a créé `.github/workflows/phylax.yml`. À chaque push, et chaque lundi, GitHub lance `phylax audit`. Sur un autre outil d'intégration continue, deux lignes suffisent :
 
 ```bash
-pip install git+https://github.com/otakuch/phylax@v0.6.0
+pip install git+https://github.com/otakuch/phylax
 phylax audit
 ```
 

@@ -23,7 +23,7 @@ In 65 seconds, with no sound: the agent writes its P.L.A.T.O.N. record before ac
 ## Get started in five minutes
 
 ```bash
-pip install git+https://github.com/otakuch/phylax@v0.6.0
+pip install git+https://github.com/otakuch/phylax
 
 phylax init my-agent --level 2 --ci   # creates the agent file, canvas, log and GitHub check
 phylax validate                       # lists what still needs an answer
@@ -52,8 +52,8 @@ phylax explain -C exemples/agent-relance-factures d-2027-0112-007
 
 ## Deploy
 
-- **GitHub**: `phylax init --ci`, or the step `uses: otakuch/phylax@v0.6.0` in a workflow.
-- **Docker**: `docker build -t phylax https://github.com/otakuch/phylax.git#v0.6.0`, then `docker run --rm -v "$PWD:/workspace" phylax audit`.
+- **GitHub**: `phylax init --ci`, or the step `uses: otakuch/phylax@main` in a workflow.
+- **Docker**: `docker build -t phylax https://github.com/otakuch/phylax.git`, then `docker run --rm -v "$PWD:/workspace" phylax audit`.
 - **In your code**: `from phylax import gate`. The action runs only if the gate allows it ([runnable example](exemples/integration-python/harnais.py)).
 
 `phylax record` exit codes: **0** logged, execute; **3** logged, do not execute (proposed, refused or escalated); **1** rejected, nothing logged; **2** usage error. Setting an agent to `status: suspended` makes the gate refuse everything. Full guide, in French: [`docs/deploiement.md`](docs/deploiement.md).
