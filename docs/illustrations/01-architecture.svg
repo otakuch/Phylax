@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="Comment fonctionne Phylax">
+<title>Comment fonctionne Phylax</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6675"/></marker></defs>
+<rect x="0" y="0" width="1200" height="700" rx="18" fill="#F6F1E9" stroke="none" stroke-width="1.5" />
+<path d="M40 30 h1120" stroke="#B5523B" stroke-width="3"/>
+<text x="40" y="78" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1E2A3A" font-weight="700" text-anchor="start">Comment fonctionne Phylax</text>
+<text x="40" y="108" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#5B6675" font-weight="400" text-anchor="start">Un bloc platon: dans chaque agent BASE, un validateur, une fiche d'audit par agent</text>
+<rect x="40" y="140" width="430" height="480" rx="14" fill="#EFE7DA" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="60" y="170" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#5B6675" font-weight="600" text-anchor="start">BASE (ai-swiss/base)</text>
+<text x="60" y="190" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#5B6675" font-weight="400" text-anchor="start">méthode versionnée, indépendante du modèle</text>
+<rect x="60" y="205" width="390" height="395" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="80" y="232" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#5B6675" font-weight="400" text-anchor="start">.ai/agents/relance-factures/AGENT.md</text>
+<text x="80" y="262" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#1E2A3A" font-weight="400" text-anchor="start">schema_version: base.resource.v1</text>
+<text x="80" y="284" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#1E2A3A" font-weight="400" text-anchor="start">id: relance-factures</text>
+<text x="80" y="306" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#1E2A3A" font-weight="400" text-anchor="start">type: agent</text>
+<text x="80" y="328" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#1E2A3A" font-weight="400" text-anchor="start">description: …</text>
+<text x="80" y="350" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#1E2A3A" font-weight="400" text-anchor="start">review_by: 2027-06-30</text>
+<rect x="70" y="364" width="370" height="220" rx="8" fill="#F8E9E3" stroke="#B5523B" stroke-width="1.5" />
+<text x="84" y="386" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#B5523B" font-weight="700" text-anchor="start">platon:</text>
+<text x="104" y="408" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#5B6675" font-weight="500" text-anchor="start">profile, autonomy_level</text>
+<text x="104" y="432" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#B5523B" font-weight="500" text-anchor="start">principles   legality</text>
+<text x="104" y="456" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#B5523B" font-weight="500" text-anchor="start">accountability   transparency</text>
+<text x="104" y="480" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#B5523B" font-weight="500" text-anchor="start">objectivity   neutrality</text>
+<text x="104" y="504" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2C6E6A" font-weight="500" text-anchor="start">identity   runtime</text>
+<text x="104" y="528" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2C6E6A" font-weight="500" text-anchor="start">learning   interfaces</text>
+<text x="84" y="558" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#B5523B" font-weight="600" text-anchor="start">■ 6 piliers   </text>
+<text x="190" y="558" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#2C6E6A" font-weight="600" text-anchor="start">■ blocs « tendances 2027 »</text>
+<rect x="510" y="470" width="260" height="130" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="530" y="500" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#1E2A3A" font-weight="600" text-anchor="start">.platon/registre.md</text>
+<text x="530" y="528" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="400" text-anchor="start">Réponses niveau organisation :</text>
+<text x="530" y="550" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="400" text-anchor="start">formation, veille juridique,</text>
+<text x="530" y="572" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="400" text-anchor="start">incidents, fournisseurs…</text>
+<rect x="510" y="200" width="260" height="230" rx="10" fill="#24364F" stroke="#24364F" stroke-width="1.5" />
+<text x="640" y="236" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">platon_validate.py</text>
+<text x="535" y="274" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E6ECF3" font-weight="400" text-anchor="start">• exigences selon l'autonomie</text>
+<text x="535" y="302" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E6ECF3" font-weight="400" text-anchor="start">• règles conditionnelles</text>
+<text x="535" y="330" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E6ECF3" font-weight="400" text-anchor="start">  (risque, données, poids…)</text>
+<text x="535" y="358" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E6ECF3" font-weight="400" text-anchor="start">• fichiers référencés</text>
+<text x="535" y="386" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E6ECF3" font-weight="400" text-anchor="start">• fiabilité d'une tâche</text>
+<path d="M450 315 H505" stroke="#5B6675" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M640 470 V435" stroke="#5B6675" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M770 315 H825" stroke="#5B6675" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="830" y="160" width="330" height="440" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="850" y="192" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#1E2A3A" font-weight="700" text-anchor="start">FICHE-PLATON.md</text>
+<text x="850" y="222" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="400" text-anchor="start">Niveau d'autonomie : 3</text>
+<text x="850" y="244" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="400" text-anchor="start">Fiabilité d'une tâche : 90 %</text>
+<rect x="850" y="258" width="290" height="34" rx="6" fill="#E4F0EE" stroke="#2C6E6A" stroke-width="1.5" />
+<text x="866" y="281" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2C6E6A" font-weight="700" text-anchor="start">✓ conforme au profil</text>
+<circle cx="864" cy="317" r="11" fill="#B5523B"/>
+<text x="864" y="322" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">P</text>
+<text x="884" y="322" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1E2A3A" font-weight="400" text-anchor="start">Principes</text>
+<text x="1140" y="322" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2C6E6A" font-weight="700" text-anchor="end">✓</text>
+<circle cx="864" cy="347" r="11" fill="#24364F"/>
+<text x="864" y="352" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">L</text>
+<text x="884" y="352" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1E2A3A" font-weight="400" text-anchor="start">Légalité</text>
+<text x="1140" y="352" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2C6E6A" font-weight="700" text-anchor="end">✓</text>
+<circle cx="864" cy="377" r="11" fill="#B8862A"/>
+<text x="864" y="382" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">A</text>
+<text x="884" y="382" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1E2A3A" font-weight="400" text-anchor="start">Assurabilité</text>
+<text x="1140" y="382" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2C6E6A" font-weight="700" text-anchor="end">✓</text>
+<circle cx="864" cy="407" r="11" fill="#2C6E6A"/>
+<text x="864" y="412" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">T</text>
+<text x="884" y="412" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1E2A3A" font-weight="400" text-anchor="start">Transparence</text>
+<text x="1140" y="412" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2C6E6A" font-weight="700" text-anchor="end">✓</text>
+<circle cx="864" cy="437" r="11" fill="#6B4E8A"/>
+<text x="864" y="442" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">O</text>
+<text x="884" y="442" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1E2A3A" font-weight="400" text-anchor="start">Objectivité</text>
+<text x="1140" y="442" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2C6E6A" font-weight="700" text-anchor="end">✓</text>
+<circle cx="864" cy="467" r="11" fill="#5B7F3A"/>
+<text x="864" y="472" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">N</text>
+<text x="884" y="472" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1E2A3A" font-weight="400" text-anchor="start">Neutralité</text>
+<text x="1140" y="472" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#2C6E6A" font-weight="700" text-anchor="end">✓</text>
+<text x="850" y="510" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#B8862A" font-weight="600" text-anchor="start">⚠ portes humaines : vérifier</text>
+<text x="850" y="528" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#B8862A" font-weight="400" text-anchor="start">   qu'elles sont appliquées par le harnais</text>
+<text x="600" y="660" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1E2A3A" font-weight="500" text-anchor="middle">On déclare dans les fichiers, on valide automatiquement, on audite sur pièces.</text>
+<text x="1160" y="678" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5B6675" font-weight="400" text-anchor="end">Phylax · profil P.L.A.T.O.N. pour agents IA · CC BY 4.0</text>
+</svg>

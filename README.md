@@ -6,6 +6,8 @@ Statut : **brouillon v0.1** · Auteur : Naully Nicolas (Platopixel / Guérill-iA
 
 ---
 
+![Comment fonctionne Phylax](docs/illustrations/01-architecture.svg)
+
 ## Pourquoi ce profil
 
 BASE décrit la **méthode** qu'un assistant IA doit suivre (procédures, sources, règles, décisions réservées aux humains) dans des fichiers versionnés, indépendants de la plateforme. C'est conçu pour une IA qui **conseille**.
@@ -32,6 +34,8 @@ BASE distingue l'**instruction** (un texte dont l'effet dépend de l'interpréta
 | **O** Objectivité | `eval_set`, `thresholds`, `data_provenance` | Test de régression avant déploiement | Résultats d'évaluation |
 | **N** Neutralité | `model_providers`, `portability`, `conflicts_of_interest` | Bascule fournisseur testée | Registre des dépendances |
 
+![Six piliers, trois couches](docs/illustrations/02-six-piliers.svg)
+
 Un champ déclaré **n'est pas une garantie**. Le validateur signale explicitement les champs qui restent au stade d'instruction faute de mécanisme associé.
 
 ## L'axe qui organise tout : le niveau d'autonomie
@@ -46,6 +50,8 @@ Les exigences PLATON montent avec l'autonomie de l'agent (principe de proportion
 | **3** | agit seul dans un périmètre borné, portes humaines sur les actions critiques | Relances simples automatiques, mise en demeure validée |
 | **4** | agit seul sur de longues durées, délègue à d'autres agents | Recouvrement de bout en bout |
 
+![L'autonomie fixe le niveau d'exigence](docs/illustrations/03-autonomie.svg)
+
 Plus le niveau est élevé, plus le validateur rend de champs obligatoires. Détail dans [`spec/autonomie.md`](spec/autonomie.md).
 
 ## Tendances 2027 intégrées
@@ -58,6 +64,10 @@ Le profil anticipe cinq évolutions des agents annoncées pour 2027 (voir [`spec
 4. **Apprentissage continu** → bloc `learning` : mode d'apprentissage, porte de mise à jour, retour arrière.
 5. **Web agent-natif** → bloc `interfaces` : interfaces consommées et exposées (MCP, API), permissions accordées par l'humain mandant.
 
+![Les tendances 2027 deviennent des champs](docs/illustrations/05-tendances-2027.svg)
+
+![Pourquoi les agents longue durée ont besoin de garde-fous](docs/illustrations/04-fiabilite-longue-duree.svg)
+
 ## Structure du dépôt
 
 ```
@@ -69,6 +79,7 @@ schema/
   platon.profile.v1.schema.json   Schéma JSON du bloc platon:
 checklist/
   platon-60-questions.md    Les 60 questions PLATON → champ ou registre
+docs/illustrations/       Schémas SVG du README
 tools/
   platon_validate.py        Validateur + génération de la fiche PLATON
 exemples/

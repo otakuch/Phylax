@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## v0.2 — 2026-12-22
+
+- Cinq illustrations SVG intégrées au README : architecture, six piliers, autonomie, fiabilité longue durée, tendances 2027.
+
 ## v0.1 — 2026-12-22
 
 - Nom du projet : Phylax.
