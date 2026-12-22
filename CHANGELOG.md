@@ -1,6 +1,6 @@
 # Journal des modifications
 
-## v0.3 — 2026-12-22
+## v0.3 (2026-12-22)
 
 - **Questionnement en trois temps** (`spec/questionnement.md`) : canvas PlatoPlay, dossier de décision, interrogatoire.
 - Nouveau schéma `platon.decision.v1` et outil `tools/platon_challenge.py` (`check`, `explain`, `challenge`).
@@ -12,13 +12,15 @@
 - Tests des règles (`tests/test_challenge.py`).
 - Pilier A renommé « Accountabilité », comme dans le canvas.
 - Illustrations 06 (questionnement) et 07 (interrogatoire).
+- Site GitHub Pages (`_config.yml`).
+- Suppression des tirets cadratins.
 - Version anglaise du README (`README.en.md`) et des sept illustrations (`docs/illustrations/en/`).
 
-## v0.2 — 2026-12-22
+## v0.2 (2026-12-22)
 
 - Cinq illustrations SVG intégrées au README : architecture, six piliers, autonomie, fiabilité longue durée, tendances 2027.
 
-## v0.1 — 2026-12-22
+## v0.1 (2026-12-22)
 
 - Nom du projet : Phylax.
 

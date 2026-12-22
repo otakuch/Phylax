@@ -1,4 +1,4 @@
-# Phylax — a P.L.A.T.O.N. governance profile for AI agents
+# Phylax: a P.L.A.T.O.N. governance profile for AI agents
 
 [Français](README.md) · **English**
 

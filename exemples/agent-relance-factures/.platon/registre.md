@@ -7,7 +7,7 @@ status: active
 review_by: 2027-06-30
 ---
 
-# Registre PLATON — niveau organisation
+# Registre PLATON : niveau organisation
 
 ## Formation
 Sensibilisation annuelle de 2 h à l'éthique et au droit de l'IA pour toute personne qui configure ou supervise un agent. (P2, P9, L5, A9)

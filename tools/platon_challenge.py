@@ -152,7 +152,7 @@ def cmd_check(root: Path, agent_id: str) -> int:
 
 # ------------------------------------------------------------------ réponses
 def j(items) -> str:
-    return ", ".join(items) if items else "—"
+    return ", ".join(items) if items else "-"
 
 
 def answer(qtype: str, r: dict) -> str:
@@ -176,11 +176,11 @@ def answer(qtype: str, r: dict) -> str:
     if qtype == "contrefactuel":
         alts = "; ".join(f"{a['option']} (écartée : {a['rejected_because']})" for a in g("O.alternatives") or [])
         return (f"Facteurs utilisés : {j(g('O.factors_used'))}. Facteurs exclus : {j(g('O.factors_excluded'))}. "
-                f"Alternatives : {alts or '—'}. Selon le dossier, la décision ne dépend que des facteurs "
+                f"Alternatives : {alts or '-'}. Selon le dossier, la décision ne dépend que des facteurs "
                 "utilisés ; la vérification sur d'autres profils relève du jeu d'évaluation (cas jumeaux).")
     if qtype == "incertitude":
         conf = g("O.confidence")
-        return f"Inconnues : {j(g('unknowns'))}. Confiance déclarée : {conf if conf is not None else '—'}."
+        return f"Inconnues : {j(g('unknowns'))}. Confiance déclarée : {conf if conf is not None else '-'}."
     if qtype == "legalite":
         return (f"Base légale : {g('L.legal_basis')}. Données personnelles : {j(g('L.personal_data'))}. "
                 f"Juridiction : {g('L.jurisdiction')}.")

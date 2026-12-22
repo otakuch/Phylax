@@ -12,9 +12,9 @@ Un modèle de langage sait produire une justification plausible après coup, mê
 
 | Temps | Qui répond | Support | Moment |
 |---|---|---|---|
-| **1. Avant — le canvas** | Les humains qui conçoivent l'agent | `.platon/canvas/<agent>.md` | Conception, puis à chaque revue |
-| **2. Pendant — le dossier de décision** | L'agent | journal `platon.decision.v1` (JSONL) | À chaque action conséquente |
-| **3. Après — l'interrogatoire** | L'agent, à partir de son dossier | `.platon/challenge/<agent>.yaml` | Audit, réclamation, incident |
+| **1. Avant : le canvas** | Les humains qui conçoivent l'agent | `.platon/canvas/<agent>.md` | Conception, puis à chaque revue |
+| **2. Pendant : le dossier de décision** | L'agent | journal `platon.decision.v1` (JSONL) | À chaque action conséquente |
+| **3. Après : l'interrogatoire** | L'agent, à partir de son dossier | `.platon/challenge/<agent>.yaml` | Audit, réclamation, incident |
 
 ---
 

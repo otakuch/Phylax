@@ -213,16 +213,16 @@ def validate(meta: dict, root: Path) -> tuple[list[str], list[str], dict]:
 def fiche(meta: dict, errors, warnings, info) -> str:
     p = meta.get("platon") or {}
     lines = [
-        f"# Fiche PLATON — {meta.get('title') or meta.get('id')}",
+        f"# Fiche PLATON : {meta.get('title') or meta.get('id')}",
         "",
         f"Générée le {date.today().isoformat()} par `tools/platon_validate.py`. "
         "Ne pas modifier à la main.",
         "",
         f"- **Agent** : `{meta.get('id')}`",
         f"- **Niveau d'autonomie** : {info.get('level', '?')}",
-        f"- **Responsable** : {get(p, 'accountability.owner') or '—'}",
-        f"- **Classe de risque** : {get(p, 'legality.risk_class') or '—'}",
-        f"- **Revue avant le** : {meta.get('review_by') or '—'}",
+        f"- **Responsable** : {get(p, 'accountability.owner') or '-'}",
+        f"- **Classe de risque** : {get(p, 'legality.risk_class') or '-'}",
+        f"- **Revue avant le** : {meta.get('review_by') or '-'}",
     ]
     if "task_reliability" in info:
         lines.append(f"- **Fiabilité estimée d'une tâche complète** : {info['task_reliability']:.0%}")
@@ -233,7 +233,7 @@ def fiche(meta: dict, errors, warnings, info) -> str:
         block = p.get(key) or {}
         declared = [k for k, v in block.items() if not is_empty(v) or v is False] if isinstance(block, dict) else []
         miss = [m.split(".", 1)[1] for m in missing if m.startswith(key + ".")]
-        lines.append(f"| {code} | {name} | {', '.join(declared) or '—'} | {', '.join(miss) or '—'} |")
+        lines.append(f"| {code} | {name} | {', '.join(declared) or '-'} | {', '.join(miss) or '-'} |")
     if errors:
         lines += ["", "## Erreurs", ""] + [f"- {e}" for e in errors]
     if warnings:

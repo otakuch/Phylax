@@ -1,4 +1,4 @@
-# Phylax — profil de gouvernance P.L.A.T.O.N. pour agents IA
+# Phylax : profil de gouvernance P.L.A.T.O.N. pour agents IA
 
 **Français** · [English](README.en.md)
 

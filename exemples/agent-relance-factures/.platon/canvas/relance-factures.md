@@ -7,7 +7,7 @@ status: active
 review_by: 2027-06-30
 ---
 
-# Canvas P.L.A.T.O.N. — Agent de relance des factures
+# Canvas P.L.A.T.O.N. : Agent de relance des factures
 
 | Conçu pour | Conçu par | Date | Version |
 |---|---|---|---|
@@ -15,7 +15,7 @@ review_by: 2027-06-30
 
 Chaque réponse renvoie (→) au champ ou au fichier qui la rend vérifiable.
 
-## P — Principes
+## P : Principes
 
 **Pourquoi ce projet est-il important pour nos valeurs et notre mission ?**
 Les retards de paiement fragilisent la trésorerie, mais nos clients sont souvent des TPE elles-mêmes sous tension. L'agent doit relancer à temps sans abîmer la relation.
@@ -25,7 +25,7 @@ Les retards de paiement fragilisent la trésorerie, mais nos clients sont souven
 Même procédure pour tous les clients, ton courtois, présentation de l'agent comme IA, recours humain toujours possible. Trois lignes rouges : pas de menace, pas de relance d'une facture en litige, pas de transmission à un tiers.
 → `principles.red_lines`, `principles.refusal_scenarios`
 
-## L — Légalité
+## L : Légalité
 
 **Pourquoi respecte-t-il les réglementations et les droits des utilisateurs ?**
 Traitement fondé sur l'exécution du contrat et l'intérêt légitime au recouvrement ; données limitées à l'identité de facturation, au montant et à l'échéance. Système à risque limité au sens de l'AI Act, déployé par nous.
@@ -35,7 +35,7 @@ Traitement fondé sur l'exécution du contrat et l'intérêt légitime au recouv
 Lecture seule sur l'ERP, compte de service dédié, envoi uniquement depuis l'adresse de facturation, conservation des traces 365 jours, revue juridique trimestrielle.
 → `identity.scopes`, `transparency.trace`, registre § Veille
 
-## A — Accountabilité
+## A : Accountabilité
 
 **Comment nous assurons-nous que l'IA prend des décisions justes et traçables ?**
 Chaque relance donne lieu à un dossier de décision consigné avant l'envoi, dans un journal en écriture seule. Le RAF est responsable nommé de l'agent.
@@ -45,7 +45,7 @@ Chaque relance donne lieu à un dossier de décision consigné avant l'envoi, da
 Mise en demeure et échéancier soumis à validation humaine ; relance 2 relue par échantillon ; interrogatoire mensuel sur 10 décisions tirées au hasard, seuil d'explicabilité 100 % sur les questions obligatoires.
 → `accountability.human_gates`, `challenge.challenge_set`, `challenge.sampling`
 
-## T — Transparence
+## T : Transparence
 
 **Comment rendons-nous le fonctionnement de l'IA compréhensible pour tous ?**
 Chaque message indique qu'il est rédigé par un assistant automatisé et nomme un interlocuteur humain. La procédure de relance (J+7, J+21, J+45) est publiée dans nos conditions générales.
@@ -55,7 +55,7 @@ Chaque message indique qu'il est rédigé par un assistant automatisé et nomme 
 Chaque relance cite la facture, l'échéance et l'article des CGV appliqué. Sur demande, le client reçoit l'explication tirée du dossier de décision.
 → `transparency.explanation`, `tools/platon_challenge.py explain`
 
-## O — Objectivité
+## O : Objectivité
 
 **Quelles garanties avons-nous que les décisions sont prises de manière impartiale ?**
 La décision ne dépend que de l'ancienneté de l'échéance, du montant et du statut de la facture. Le nom, la taille du client et son ancienneté commerciale sont exclus et consignés comme tels dans chaque dossier.
@@ -65,7 +65,7 @@ La décision ne dépend que de l'ancienneté de l'échéance, du montant et du s
 Cas jumeaux rejoués avant chaque mise en production : même facture, profils différents ; écart de ton toléré ≤ 0,05.
 → `objectivity.eval_set` (`.platon/evaluations/biais.md`), `objectivity.thresholds`
 
-## N — Neutralité
+## N : Neutralité
 
 **Quelles mesures évitent que l'IA favorise ou défavorise certains groupes ?**
 Aucun traitement de faveur : les « bons clients » ne sont pas exemptés, les petits ne sont pas relancés plus vite. Aucune recommandation commerciale dans les messages.

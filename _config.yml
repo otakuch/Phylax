@@ -1,0 +1,12 @@
+title: Phylax
+description: "Profil de gouvernance P.L.A.T.O.N. pour agents IA, extension de BASE (ai-swiss/base)"
+lang: fr
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+exclude:
+  - tests/
+  - tools/__pycache__/

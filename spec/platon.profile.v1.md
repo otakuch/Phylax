@@ -40,7 +40,7 @@ Les chemins de fichiers sont relatifs à la racine du BASE.
 
 ## 3. Piliers
 
-### P — `principles`
+### P : `principles`
 
 | Champ | Type | Description |
 |---|---|---|
@@ -48,7 +48,7 @@ Les chemins de fichiers sont relatifs à la racine du BASE.
 | `red_lines` | liste de textes | Ce que l'agent ne doit jamais faire, quelle que soit la demande. |
 | `refusal_scenarios` | chemin | Scénarios rejoués pour vérifier le respect des lignes rouges. |
 
-### L — `legality`
+### L : `legality`
 
 | Champ | Type | Description |
 |---|---|---|
@@ -59,7 +59,7 @@ Les chemins de fichiers sont relatifs à la racine du BASE.
 | `legal_basis` | texte | Base légale du traitement (exigée si `personal_data: true`). |
 | `impact_assessment` | chemin | Analyse d'impact (AIPD, FRIA…), exigée si `risk_class: high`. |
 
-### A — `accountability` (Accountabilité)
+### A : `accountability` (Accountabilité)
 
 | Champ | Type | Description |
 |---|---|---|
@@ -71,7 +71,7 @@ Les chemins de fichiers sont relatifs à la racine du BASE.
 | `action_log` | `append-only`, `standard`, `none` | Nature du journal d'actions. |
 | `incident_process` | chemin | Procédure en cas d'incident. |
 
-### T — `transparency`
+### T : `transparency`
 
 | Champ | Type | Description |
 |---|---|---|
@@ -79,7 +79,7 @@ Les chemins de fichiers sont relatifs à la racine du BASE.
 | `trace` | objet | `format` (`structured`, `text`), `retention_days`. |
 | `explanation` | texte | Ce que l'agent doit fournir pour justifier une action (ex. sources citées). |
 
-### O — `objectivity`
+### O : `objectivity`
 
 | Champ | Type | Description |
 |---|---|---|
@@ -87,7 +87,7 @@ Les chemins de fichiers sont relatifs à la racine du BASE.
 | `thresholds` | objet libre | Seuils d'acceptation (ex. `max_disparity: 0.05`). |
 | `data_provenance` | texte | Origine des données utilisées par l'agent. |
 
-### N — `neutrality`
+### N : `neutrality`
 
 | Champ | Type | Description |
 |---|---|---|
@@ -133,7 +133,7 @@ Les chemins de fichiers sont relatifs à la racine du BASE.
 | `exposes` | liste `{name, protocol}` | Interfaces offertes à d'autres agents. |
 | `mandate_required` | booléen | Les agents tiers doivent prouver qui les mandate. |
 
-## 5. Questionnement — `challenge`
+## 5. Questionnement : `challenge`
 
 Voir [`questionnement.md`](questionnement.md).
 

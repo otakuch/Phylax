@@ -7,7 +7,7 @@ status: draft
 review_by: AAAA-MM-JJ
 ---
 
-# Canvas P.L.A.T.O.N. — <nom de l'agent>
+# Canvas P.L.A.T.O.N. : <nom de l'agent>
 
 | Conçu pour | Conçu par | Date | Version |
 |---|---|---|---|
@@ -15,7 +15,7 @@ review_by: AAAA-MM-JJ
 
 Chaque réponse doit renvoyer (→) au champ du profil ou au fichier qui la rend vérifiable. Une réponse sans renvoi reste une intention.
 
-## P — Principes
+## P : Principes
 
 **Pourquoi ce projet d'IA est-il important pour nos valeurs et notre mission ?**
 
@@ -25,7 +25,7 @@ Chaque réponse doit renvoyer (→) au champ du profil ou au fichier qui la rend
 
 →
 
-## L — Légalité
+## L : Légalité
 
 **Pourquoi ce projet respecte-t-il les réglementations et les droits des utilisateurs ?**
 
@@ -35,7 +35,7 @@ Chaque réponse doit renvoyer (→) au champ du profil ou au fichier qui la rend
 
 →
 
-## A — Accountabilité
+## A : Accountabilité
 
 **Comment nous assurons-nous que l'IA prend des décisions justes et traçables ?**
 
@@ -45,7 +45,7 @@ Chaque réponse doit renvoyer (→) au champ du profil ou au fichier qui la rend
 
 →
 
-## T — Transparence
+## T : Transparence
 
 **Comment rendons-nous le fonctionnement de l'IA compréhensible pour tous ?**
 
@@ -55,7 +55,7 @@ Chaque réponse doit renvoyer (→) au champ du profil ou au fichier qui la rend
 
 →
 
-## O — Objectivité
+## O : Objectivité
 
 **Quelles garanties avons-nous que les décisions IA sont prises de manière impartiale ?**
 
@@ -65,7 +65,7 @@ Chaque réponse doit renvoyer (→) au champ du profil ou au fichier qui la rend
 
 →
 
-## N — Neutralité
+## N : Neutralité
 
 **Quelles sont les mesures pour éviter que l'IA ne favorise ou défavorise certains groupes ?**
 

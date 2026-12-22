@@ -11,7 +11,7 @@ Les 12 questions du canvas, plus synthétiques, sont traitées dans [`../spec/qu
 
 Le validateur produit une fiche par agent ; les questions « Org » sont vérifiées par la présence et la date de revue du registre.
 
-## P — Principes
+## P : Principes
 
 | # | Question | Niveau | Destination |
 |---|---|---|---|
@@ -26,7 +26,7 @@ Le validateur produit une fiche par agent ; les questions « Org » sont vérifi
 | P9 | Sont-ils intégrés à la formation des utilisateurs ? | Org | registre § Formation |
 | P10 | Quelles mesures en cas de non-respect ? | Agent | `accountability.incident_process` |
 
-## L — Légalité
+## L : Légalité
 
 | # | Question | Niveau | Destination |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Le validateur produit une fiche par agent ; les questions « Org » sont vérifi
 | L9 | Comment intègre-t-on les conseils juridiques ? | Org | registre § Expertise |
 | L10 | Partenariats avec des experts juridiques ? | Org | registre § Expertise |
 
-## A — Accountabilité
+## A : Accountabilité
 
 | # | Question | Niveau | Destination |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Le validateur produit une fiche par agent ; les questions « Org » sont vérifi
 | A9 | Formations régulières des équipes ? | Org | registre § Formation |
 | A10 | Les retours d'expérience font-ils évoluer les mesures ? | Org | registre § Incidents |
 
-## T — Transparence
+## T : Transparence
 
 | # | Question | Niveau | Destination |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Le validateur produit une fiche par agent ; les questions « Org » sont vérifi
 | T9 | Effet sur la confiance des utilisateurs ? | Org | registre § Parties prenantes |
 | T10 | Réaction en cas de lacunes ? | Org | registre § Incidents |
 
-## O — Objectivité
+## O : Objectivité
 
 | # | Question | Niveau | Destination |
 |---|---|---|---|
@@ -86,7 +86,7 @@ Le validateur produit une fiche par agent ; les questions « Org » sont vérifi
 | O9 | Intégration dans le cycle de vie ? | Agent | `learning`, `status` (BASE) |
 | O10 | Mesures en cas de non-respect ? | Agent | `accountability.incident_process` |
 
-## N — Neutralité
+## N : Neutralité
 
 | # | Question | Niveau | Destination |
 |---|---|---|---|
