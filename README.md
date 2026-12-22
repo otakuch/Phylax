@@ -1,8 +1,10 @@
 # Phylax — profil de gouvernance P.L.A.T.O.N. pour agents IA
 
+**Français** · [English](README.en.md)
+
 > *Phylax* : « gardien » en grec, comme les gardiens de la cité dans *La République* de Platon. Un profil d'extension de [BASE](https://github.com/ai-swiss/base) pour déclarer, valider et auditer des **agents IA qui agissent**, selon les six piliers du cadre **P.L.A.T.O.N.** : Principes, Légalité, Accountabilité, Transparence, Objectivité, Neutralité.
 
-Statut : **brouillon v0.1** · Auteur : Naully Nicolas (Platopixel / Guérill-iA) · Proposition indépendante, non affiliée à AI Swiss.
+Statut : **brouillon v0.3** · Auteur : Naully Nicolas (Platopixel / Guérill-iA) · Proposition indépendante, non affiliée à AI Swiss.
 
 ---
 
