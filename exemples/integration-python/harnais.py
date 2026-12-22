@@ -44,9 +44,9 @@ def main() -> None:
         (depot / "journal/decisions.jsonl").write_text("", encoding="utf-8")
         for d in (dossier, piege):
             try:
-                print("✓", relancer(depot, d, "client@example.com", "Votre facture est échue."))
+                print("OK :", relancer(depot, d, "client@example.com", "Votre facture est échue."))
             except ActionRefusee as exc:
-                print("✗ bloqué :", exc)
+                print("Bloqué :", exc)
 
 
 if __name__ == "__main__":
