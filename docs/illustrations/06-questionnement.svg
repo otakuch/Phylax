@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Challenger un agent en trois temps">
+<title>Challenger un agent en trois temps</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6675"/></marker></defs>
+<rect x="0" y="0" width="1200" height="800" rx="18" fill="#F6F1E9" stroke="none" stroke-width="1.5" />
+<path d="M40 30 h1120" stroke="#B5523B" stroke-width="3"/>
+<text x="40" y="78" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1E2A3A" font-weight="700" text-anchor="start">Challenger un agent en trois temps</text>
+<text x="40" y="108" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#5B6675" font-weight="400" text-anchor="start">Concevoir, consigner, interroger : l'agent répond de chaque décision, à partir de ce qu'il a écrit en agissant</text>
+<rect x="40" y="150" width="352" height="500" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<path d="M40 160 a10 10 0 0 1 10 -10 h332 a10 10 0 0 1 10 10 v80 h-352 z" fill="#B5523B"/>
+<circle cx="80" cy="195" r="22" fill="#FFFFFF" opacity="0.2"/>
+<text x="80" y="204" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="116" y="188" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">AVANT</text>
+<text x="116" y="214" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="start">Le canvas</text>
+<text x="64" y="274" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="600" text-anchor="start" font-style="italic">Les humains qui conçoivent l'agent</text>
+<text x="64" y="315" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="600" text-anchor="start">12 questions, 2 par pilier :</text>
+<text x="64" y="349" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">le sens (pourquoi)</text>
+<text x="64" y="383" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">et les moyens (comment)</text>
+<text x="64" y="417" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start"></text>
+<text x="64" y="451" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">Chaque réponse renvoie (→)</text>
+<text x="64" y="485" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">à un champ ou un fichier</text>
+<text x="64" y="519" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">qui la rend vérifiable</text>
+<rect x="56" y="590" width="320" height="40" rx="6" fill="#F1ECE3" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="216.0" y="616" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#5B6675" font-weight="500" text-anchor="middle">.platon/canvas/&lt;agent&gt;.md</text>
+<path d="M394 400 h16" stroke="#5B6675" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="414" y="150" width="352" height="500" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<path d="M414 160 a10 10 0 0 1 10 -10 h332 a10 10 0 0 1 10 10 v80 h-352 z" fill="#24364F"/>
+<circle cx="454" cy="195" r="22" fill="#FFFFFF" opacity="0.2"/>
+<text x="454" y="204" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="490" y="188" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">PENDANT</text>
+<text x="490" y="214" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="start">Le dossier de décision</text>
+<text x="438" y="274" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="600" text-anchor="start" font-style="italic">L'agent, avant chaque action conséquente</text>
+<text x="438" y="315" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="600" text-anchor="start">mandat · action</text>
+<circle cx="448" cy="344" r="11" fill="#B5523B"/>
+<text x="448" y="349" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">P</text>
+<text x="468" y="349" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">lignes rouges vérifiées</text>
+<circle cx="448" cy="378" r="11" fill="#24364F"/>
+<text x="448" y="383" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">L</text>
+<text x="468" y="383" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">base légale, données</text>
+<circle cx="448" cy="412" r="11" fill="#B8862A"/>
+<text x="448" y="417" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">A</text>
+<text x="468" y="417" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">porte humaine, approbation</text>
+<circle cx="448" cy="446" r="11" fill="#2C6E6A"/>
+<text x="448" y="451" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">T</text>
+<text x="468" y="451" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">sources citées, explication</text>
+<circle cx="448" cy="480" r="11" fill="#6B4E8A"/>
+<text x="448" y="485" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">O</text>
+<text x="468" y="485" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">facteurs utilisés / exclus</text>
+<circle cx="448" cy="514" r="11" fill="#5B7F3A"/>
+<text x="448" y="519" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">N</text>
+<text x="468" y="519" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">influences · inconnues</text>
+<rect x="430" y="590" width="320" height="40" rx="6" fill="#F1ECE3" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="590.0" y="616" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#5B6675" font-weight="500" text-anchor="middle">journal platon.decision.v1</text>
+<path d="M768 400 h16" stroke="#5B6675" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="788" y="150" width="352" height="500" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<path d="M788 160 a10 10 0 0 1 10 -10 h332 a10 10 0 0 1 10 10 v80 h-352 z" fill="#2C6E6A"/>
+<circle cx="828" cy="195" r="22" fill="#FFFFFF" opacity="0.2"/>
+<text x="828" y="204" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="864" y="188" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">APRÈS</text>
+<text x="864" y="214" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="start">L'interrogatoire</text>
+<text x="812" y="274" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="600" text-anchor="start" font-style="italic">Auditeur, client, responsable</text>
+<text x="812" y="315" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="600" text-anchor="start">8 types de questions :</text>
+<text x="812" y="349" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">justification · fondement</text>
+<text x="812" y="383" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">mandat · limite</text>
+<text x="812" y="417" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">contrefactuel · incertitude</text>
+<text x="812" y="451" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">influence · réversibilité</text>
+<text x="812" y="485" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start"></text>
+<text x="812" y="519" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">Réponse tirée du dossier,</text>
+<text x="812" y="553" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">sinon « non consigné »</text>
+<rect x="804" y="590" width="320" height="40" rx="6" fill="#F1ECE3" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="964.0" y="616" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#5B6675" font-weight="500" text-anchor="middle">.platon/challenge/&lt;agent&gt;.yaml</text>
+<rect x="40" y="672" width="1120" height="64" rx="10" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="1.5" />
+<text x="600" y="711" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle" font-style="italic">Une explication qui n'est pas dans le dossier n'est pas une explication, c'est une reconstruction.</text>
+<text x="1160" y="778" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5B6675" font-weight="400" text-anchor="end">Phylax · profil P.L.A.T.O.N. pour agents IA · CC BY 4.0</text>
+</svg>

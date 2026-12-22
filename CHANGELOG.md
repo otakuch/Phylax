@@ -1,5 +1,18 @@
 # Journal des modifications
 
+## v0.3 — 2026-12-22
+
+- **Questionnement en trois temps** (`spec/questionnement.md`) : canvas PlatoPlay, dossier de décision, interrogatoire.
+- Nouveau schéma `platon.decision.v1` et outil `tools/platon_challenge.py` (`check`, `explain`, `challenge`).
+- Huit types de questions d'interrogatoire ; score d'explicabilité ; réponses tirées du seul dossier.
+- Règles de blocage : approbation manquante, action hors périmètre, ligne rouge, instruction venue des données, facteur protégé.
+- Bloc `challenge:` dans le profil, exigé progressivement selon l'autonomie ; le validateur contrôle le canvas.
+- Exemple enrichi : canvas rempli, jeu d'interrogatoire, journal de trois décisions (exécutée, proposée, refusée).
+- Gabarits : canvas vierge, consigne d'explicabilité.
+- Tests des règles (`tests/test_challenge.py`).
+- Pilier A renommé « Accountabilité », comme dans le canvas.
+- Illustrations 06 (questionnement) et 07 (interrogatoire).
+
 ## v0.2 — 2026-12-22
 
 - Cinq illustrations SVG intégrées au README : architecture, six piliers, autonomie, fiabilité longue durée, tendances 2027.

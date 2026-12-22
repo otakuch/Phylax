@@ -4,78 +4,173 @@
   "title": "Bloc platon: du profil platon.profile.v1",
   "description": "Structure du bloc platon: ajouté au front matter d'une ressource BASE de type agent. Les exigences par niveau d'autonomie et les règles conditionnelles sont appliquées par tools/platon_validate.py.",
   "type": "object",
-  "required": ["profile", "autonomy_level"],
+  "required": [
+    "profile",
+    "autonomy_level"
+  ],
   "properties": {
-    "profile": { "const": "platon.profile.v1" },
-    "autonomy_level": { "type": "integer", "minimum": 0, "maximum": 4 },
+    "profile": {
+      "const": "platon.profile.v1"
+    },
+    "autonomy_level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
     "principles": {
       "type": "object",
       "properties": {
-        "charter": { "type": "string" },
-        "red_lines": { "type": "array", "items": { "type": "string" } },
-        "refusal_scenarios": { "type": "string" }
+        "charter": {
+          "type": "string"
+        },
+        "red_lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "refusal_scenarios": {
+          "type": "string"
+        }
       }
     },
     "legality": {
       "type": "object",
       "properties": {
-        "jurisdiction": { "type": "array", "items": { "type": "string" } },
-        "ai_act_role": { "enum": ["provider", "deployer", "importer", "distributor", "none"] },
-        "risk_class": { "enum": ["minimal", "limited", "high", "prohibited"] },
-        "personal_data": { "type": "boolean" },
-        "legal_basis": { "type": "string" },
-        "impact_assessment": { "type": "string" }
+        "jurisdiction": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ai_act_role": {
+          "enum": [
+            "provider",
+            "deployer",
+            "importer",
+            "distributor",
+            "none"
+          ]
+        },
+        "risk_class": {
+          "enum": [
+            "minimal",
+            "limited",
+            "high",
+            "prohibited"
+          ]
+        },
+        "personal_data": {
+          "type": "boolean"
+        },
+        "legal_basis": {
+          "type": "string"
+        },
+        "impact_assessment": {
+          "type": "string"
+        }
       }
     },
     "accountability": {
       "type": "object",
       "properties": {
-        "owner": { "type": "string" },
-        "escalation": { "type": "string" },
+        "owner": {
+          "type": "string"
+        },
+        "escalation": {
+          "type": "string"
+        },
         "human_gates": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["action", "approval"],
+            "required": [
+              "action",
+              "approval"
+            ],
             "properties": {
-              "action": { "type": "string" },
-              "approval": { "enum": ["required", "sampled", "none"] }
+              "action": {
+                "type": "string"
+              },
+              "approval": {
+                "enum": [
+                  "required",
+                  "sampled",
+                  "none"
+                ]
+              }
             }
           }
         },
-        "kill_switch": { "type": "string" },
+        "kill_switch": {
+          "type": "string"
+        },
         "blast_radius": {
           "type": "object",
           "properties": {
-            "max_amount_eur": { "type": "number", "minimum": 0 },
-            "max_recipients": { "type": "integer", "minimum": 0 },
-            "reversible": { "type": "boolean" }
+            "max_amount_eur": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max_recipients": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reversible": {
+              "type": "boolean"
+            }
           }
         },
-        "action_log": { "enum": ["append-only", "standard", "none"] },
-        "incident_process": { "type": "string" }
+        "action_log": {
+          "enum": [
+            "append-only",
+            "standard",
+            "none"
+          ]
+        },
+        "incident_process": {
+          "type": "string"
+        }
       }
     },
     "transparency": {
       "type": "object",
       "properties": {
-        "disclosure": { "type": "boolean" },
+        "disclosure": {
+          "type": "boolean"
+        },
         "trace": {
           "type": "object",
           "properties": {
-            "format": { "enum": ["structured", "text"] },
-            "retention_days": { "type": "integer", "minimum": 0 }
+            "format": {
+              "enum": [
+                "structured",
+                "text"
+              ]
+            },
+            "retention_days": {
+              "type": "integer",
+              "minimum": 0
+            }
           }
         },
-        "explanation": { "type": "string" }
+        "explanation": {
+          "type": "string"
+        }
       }
     },
     "objectivity": {
       "type": "object",
       "properties": {
-        "eval_set": { "type": "string" },
-        "thresholds": { "type": "object" },
-        "data_provenance": { "type": "string" }
+        "eval_set": {
+          "type": "string"
+        },
+        "thresholds": {
+          "type": "object"
+        },
+        "data_provenance": {
+          "type": "string"
+        }
       }
     },
     "neutrality": {
@@ -85,40 +180,86 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["name"],
+            "required": [
+              "name"
+            ],
             "properties": {
-              "name": { "type": "string" },
-              "region": { "type": "string" },
-              "role": { "enum": ["primary", "fallback"] }
+              "name": {
+                "type": "string"
+              },
+              "region": {
+                "type": "string"
+              },
+              "role": {
+                "enum": [
+                  "primary",
+                  "fallback"
+                ]
+              }
             }
           }
         },
-        "portability": { "type": "boolean" },
-        "conflicts_of_interest": { "type": "string" }
+        "portability": {
+          "type": "boolean"
+        },
+        "conflicts_of_interest": {
+          "type": "string"
+        }
       }
     },
     "identity": {
       "type": "object",
       "properties": {
-        "credential": { "enum": ["dedicated", "delegated-user", "shared-key"] },
-        "delegated_by": { "type": "string" },
+        "credential": {
+          "enum": [
+            "dedicated",
+            "delegated-user",
+            "shared-key"
+          ]
+        },
+        "delegated_by": {
+          "type": "string"
+        },
         "scopes": {
           "type": "object",
           "properties": {
-            "allow": { "type": "array", "items": { "type": "string" } },
-            "deny": { "type": "array", "items": { "type": "string" } }
+            "allow": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "deny": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         },
         "certifications": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["skill", "issued_by", "evidence"],
+            "required": [
+              "skill",
+              "issued_by",
+              "evidence"
+            ],
             "properties": {
-              "skill": { "type": "string" },
-              "issued_by": { "type": "string" },
-              "evidence": { "type": "string" },
-              "valid_until": { "type": "string", "format": "date" }
+              "skill": {
+                "type": "string"
+              },
+              "issued_by": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "string"
+              },
+              "valid_until": {
+                "type": "string",
+                "format": "date"
+              }
             }
           }
         }
@@ -127,22 +268,48 @@
     "runtime": {
       "type": "object",
       "properties": {
-        "max_duration": { "type": "string", "pattern": "^P" },
-        "max_steps": { "type": "integer", "minimum": 1 },
-        "step_reliability_target": { "type": "number", "minimum": 0, "maximum": 1 },
+        "max_duration": {
+          "type": "string",
+          "pattern": "^P"
+        },
+        "max_steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "step_reliability_target": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
         "checkpoints": {
           "type": "object",
           "properties": {
-            "every_steps": { "type": "integer", "minimum": 1 },
-            "resumable": { "type": "boolean" }
+            "every_steps": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "resumable": {
+              "type": "boolean"
+            }
           }
         },
         "orchestration": {
           "type": "object",
           "properties": {
-            "role": { "enum": ["standalone", "orchestrator", "worker"] },
-            "delegation_depth_max": { "type": "integer", "minimum": 0 },
-            "inherit_constraints": { "type": "boolean" }
+            "role": {
+              "enum": [
+                "standalone",
+                "orchestrator",
+                "worker"
+              ]
+            },
+            "delegation_depth_max": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "inherit_constraints": {
+              "type": "boolean"
+            }
           }
         }
       }
@@ -150,13 +317,26 @@
     "learning": {
       "type": "object",
       "properties": {
-        "mode": { "enum": ["frozen", "memory", "skills", "weights"] },
+        "mode": {
+          "enum": [
+            "frozen",
+            "memory",
+            "skills",
+            "weights"
+          ]
+        },
         "update_gate": {
           "type": "object",
           "properties": {
-            "approval": { "type": "string" },
-            "regression_eval": { "type": "string" },
-            "rollback": { "type": "boolean" }
+            "approval": {
+              "type": "string"
+            },
+            "regression_eval": {
+              "type": "string"
+            },
+            "rollback": {
+              "type": "boolean"
+            }
           }
         }
       }
@@ -164,19 +344,80 @@
     "interfaces": {
       "type": "object",
       "properties": {
-        "consumes": { "type": "array", "items": { "$ref": "#/$defs/interface" } },
-        "exposes": { "type": "array", "items": { "$ref": "#/$defs/interface" } },
-        "mandate_required": { "type": "boolean" }
+        "consumes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/interface"
+          }
+        },
+        "exposes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/interface"
+          }
+        },
+        "mandate_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "challenge": {
+      "type": "object",
+      "properties": {
+        "canvas": {
+          "type": "string"
+        },
+        "decision_record": {
+          "enum": [
+            "required",
+            "optional"
+          ]
+        },
+        "decision_log": {
+          "type": "string"
+        },
+        "challenge_set": {
+          "type": "string"
+        },
+        "min_score": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "sampling": {
+          "type": "object",
+          "properties": {
+            "every": {
+              "type": "string",
+              "pattern": "^P"
+            },
+            "size": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
       }
     }
   },
   "$defs": {
     "interface": {
       "type": "object",
-      "required": ["name", "protocol"],
+      "required": [
+        "name",
+        "protocol"
+      ],
       "properties": {
-        "name": { "type": "string" },
-        "protocol": { "enum": ["mcp", "api", "ui"] }
+        "name": {
+          "type": "string"
+        },
+        "protocol": {
+          "enum": [
+            "mcp",
+            "api",
+            "ui"
+          ]
+        }
       }
     }
   }

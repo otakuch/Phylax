@@ -14,6 +14,7 @@ véracité.
 """
 from __future__ import annotations
 
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -30,27 +31,29 @@ REQUIREMENTS: dict[int, list[str]] = {
     0: ["principles.charter", "legality.jurisdiction", "legality.risk_class",
         "accountability.owner", "transparency.disclosure"],
     1: ["principles.red_lines", "objectivity.data_provenance",
-        "neutrality.model_providers"],
+        "neutrality.model_providers", "challenge.canvas"],
     2: ["accountability.human_gates", "accountability.escalation",
         "transparency.trace", "identity.credential", "identity.delegated_by",
-        "identity.scopes"],
+        "identity.scopes", "challenge.decision_record", "challenge.decision_log"],
     3: ["accountability.kill_switch", "accountability.blast_radius",
         "accountability.action_log", "accountability.incident_process",
         "principles.refusal_scenarios", "objectivity.eval_set",
         "neutrality.portability", "learning.mode", "runtime.max_steps",
-        "runtime.step_reliability_target"],
+        "runtime.step_reliability_target", "challenge.challenge_set",
+        "challenge.min_score"],
     4: ["runtime.max_duration", "runtime.checkpoints", "runtime.orchestration",
-        "identity.certifications", "interfaces.consumes"],
+        "identity.certifications", "interfaces.consumes", "challenge.sampling"],
 }
 
 PATH_FIELDS = ["principles.charter", "principles.refusal_scenarios",
                "legality.impact_assessment", "accountability.incident_process",
-               "objectivity.eval_set", "learning.update_gate.regression_eval"]
+               "objectivity.eval_set", "learning.update_gate.regression_eval",
+               "challenge.canvas", "challenge.challenge_set", "challenge.decision_log"]
 
 PILLARS = [
     ("P", "Principes", "principles"),
     ("L", "Légalité", "legality"),
-    ("A", "Assurabilité", "accountability"),
+    ("A", "Accountabilité", "accountability"),
     ("T", "Transparence", "transparency"),
     ("O", "Objectivité", "objectivity"),
     ("N", "Neutralité", "neutrality"),
@@ -58,6 +61,7 @@ PILLARS = [
     ("+", "Exécution", "runtime"),
     ("+", "Apprentissage", "learning"),
     ("+", "Interfaces", "interfaces"),
+    ("?", "Questionnement", "challenge"),
 ]
 
 RELIABILITY_FLOOR = 0.8
@@ -177,6 +181,24 @@ def validate(meta: dict, root: Path) -> tuple[list[str], list[str], dict]:
         value = get(p, field)
         if isinstance(value, str) and not (root / value).exists():
             errors.append(f"`{field}` pointe vers un fichier absent : {value}")
+
+    # Canvas : chaque pilier répondu, avec un renvoi vers un champ ou un fichier
+    canvas = get(p, "challenge.canvas")
+    if isinstance(canvas, str) and (root / canvas).exists():
+        text = (root / canvas).read_text(encoding="utf-8")
+        sections = re.split(r"^## ", text, flags=re.M)[1:]
+        found = {sec[:1]: sec for sec in sections if sec[:1] in "PLATON"}
+        for code in "PLATON":
+            sec = found.get(code)
+            if sec is None:
+                errors.append(f"Canvas : pilier {code} absent")
+            elif "→" not in sec:
+                warnings.append(f"Canvas : réponses du pilier {code} sans renvoi (→) vers un champ ou un fichier")
+    if level >= 2 and get(p, "challenge.decision_record") not in (None, "required"):
+        errors.append("Dès le niveau 2, `challenge.decision_record` doit valoir `required`")
+    ms = get(p, "challenge.min_score")
+    if ms is not None and not (isinstance(ms, (int, float)) and 0 < ms <= 1):
+        errors.append("`challenge.min_score` doit être compris entre 0 et 1")
 
     # Déclarations sans mécanisme associé
     if get(p, "principles.red_lines") and is_empty(get(p, "principles.refusal_scenarios")):

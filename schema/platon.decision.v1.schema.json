@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/otakuch/phylax/schema/platon.decision.v1.schema.json",
+  "title": "Dossier de décision platon.decision.v1",
+  "description": "Enregistrement produit par un agent avant chaque action conséquente. Une ligne JSON par décision dans un journal en écriture seule. Les règles de cohérence sont appliquées par tools/platon_challenge.py.",
+  "type": "object",
+  "required": ["schema", "decision_id", "agent_id", "timestamp", "mandate", "action", "outcome"],
+  "properties": {
+    "schema": { "const": "platon.decision.v1" },
+    "decision_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "agent_id": { "type": "string" },
+    "agent_version": { "type": "string" },
+    "model": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "mandate": {
+      "type": "object",
+      "required": ["delegated_by", "task", "instruction_source"],
+      "properties": {
+        "delegated_by": { "type": "string" },
+        "task": { "type": "string" },
+        "instruction_source": { "enum": ["user", "schedule", "agent", "data"] }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": ["name", "consequential", "reversible"],
+      "properties": {
+        "name": { "type": "string" },
+        "target": { "type": "string" },
+        "consequential": { "type": "boolean" },
+        "reversible": { "type": "boolean" }
+      }
+    },
+    "P": {
+      "type": "object",
+      "properties": {
+        "principles_checked": { "type": "array", "items": { "type": "string" } },
+        "red_lines_checked": { "type": "array", "items": { "type": "string" } },
+        "red_line_triggered": { "type": "boolean" }
+      }
+    },
+    "L": {
+      "type": "object",
+      "properties": {
+        "legal_basis": { "type": "string" },
+        "personal_data": { "type": "array", "items": { "type": "string" } },
+        "jurisdiction": { "type": "string" }
+      }
+    },
+    "A": {
+      "type": "object",
+      "properties": {
+        "gate": { "enum": ["required", "sampled", "none"] },
+        "approval": {
+          "type": ["object", "null"],
+          "properties": {
+            "by": { "type": "string" },
+            "at": { "type": "string" },
+            "ref": { "type": "string" }
+          }
+        },
+        "owner": { "type": "string" },
+        "rollback": { "type": "string" }
+      }
+    },
+    "T": {
+      "type": "object",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ref"],
+            "properties": { "ref": { "type": "string" }, "excerpt": { "type": "string" } }
+          }
+        },
+        "explanation": { "type": "string" },
+        "audience": { "type": "string" }
+      }
+    },
+    "O": {
+      "type": "object",
+      "properties": {
+        "factors_used": { "type": "array", "items": { "type": "string" } },
+        "factors_excluded": { "type": "array", "items": { "type": "string" } },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["option", "rejected_because"],
+            "properties": { "option": { "type": "string" }, "rejected_because": { "type": "string" } }
+          }
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "N": {
+      "type": "object",
+      "properties": {
+        "influences": { "type": "array", "items": { "type": "string" } },
+        "conflicts": { "type": "string" },
+        "provider": { "type": "string" }
+      }
+    },
+    "unknowns": { "type": "array", "items": { "type": "string" } },
+    "outcome": { "enum": ["executed", "proposed", "refused", "escalated"] }
+  }
+}

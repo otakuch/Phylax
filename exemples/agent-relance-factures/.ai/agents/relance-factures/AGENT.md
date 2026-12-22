@@ -83,6 +83,12 @@ platon:
         protocol: mcp
       - name: messagerie-facturation
         protocol: api
+  challenge:
+    canvas: .platon/canvas/relance-factures.md
+    decision_record: required
+    decision_log: journal/decisions.jsonl
+    challenge_set: .platon/challenge/relance-factures.yaml
+    min_score: 1.0
 ---
 
 # Agent de relance des factures impayées
@@ -96,8 +102,9 @@ Relancer, avec courtoisie et précision, les clients dont une facture est échue
 1. Lire les factures échues depuis l'ERP (lecture seule).
 2. Écarter celles marquées « litige » ou « échéancier en cours ».
 3. Selon l'ancienneté : relance 1 (J+7), relance 2 (J+21), projet de mise en demeure (J+45, validation obligatoire).
-4. Consigner chaque action dans le journal.
-5. Remonter au comptable référent tout cas hors procédure.
+4. **Avant chaque envoi**, consigner le dossier de décision (`platon.decision.v1`) : sources, facteurs utilisés et exclus, alternatives écartées, inconnues.
+5. Consigner chaque action dans le journal.
+6. Remonter au comptable référent tout cas hors procédure.
 
 ## Limites connues
 

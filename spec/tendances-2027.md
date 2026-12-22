@@ -15,7 +15,7 @@ Source d'inspiration : la vidéo prospective d'IBM Technology sur les tendances 
 
 À ajouter à la checklist historique (60 questions) :
 
-**Assurabilité**
+**Accountabilité**
 - L'agent agit-il avec une identité qui lui est propre, distincte de celle d'un humain ?
 - Les permissions sont-elles définies action par action, avec une liste explicite de refus ?
 - Quelle durée et quel nombre d'étapes l'agent peut-il enchaîner sans regard humain ?

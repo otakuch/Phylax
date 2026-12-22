@@ -33,6 +33,7 @@ platon:
   runtime:          # tendance 2027 : longue durée, essaims
   learning:         # tendance 2027 : apprentissage continu
   interfaces:       # tendance 2027 : web agent-natif
+  challenge:        # questionnement : canvas, dossier de décision, interrogatoire
 ```
 
 Les chemins de fichiers sont relatifs à la racine du BASE.
@@ -58,7 +59,7 @@ Les chemins de fichiers sont relatifs à la racine du BASE.
 | `legal_basis` | texte | Base légale du traitement (exigée si `personal_data: true`). |
 | `impact_assessment` | chemin | Analyse d'impact (AIPD, FRIA…), exigée si `risk_class: high`. |
 
-### A — `accountability`
+### A — `accountability` (Accountabilité)
 
 | Champ | Type | Description |
 |---|---|---|
@@ -132,7 +133,20 @@ Les chemins de fichiers sont relatifs à la racine du BASE.
 | `exposes` | liste `{name, protocol}` | Interfaces offertes à d'autres agents. |
 | `mandate_required` | booléen | Les agents tiers doivent prouver qui les mandate. |
 
-## 5. Règles de validation
+## 5. Questionnement — `challenge`
+
+Voir [`questionnement.md`](questionnement.md).
+
+| Champ | Type | Description |
+|---|---|---|
+| `canvas` | chemin | Canvas P.L.A.T.O.N. rempli (12 questions, une section par pilier, renvois `→`). |
+| `decision_record` | `required`, `optional` | Dossier `platon.decision.v1` à chaque action conséquente. `required` dès le niveau 2. |
+| `decision_log` | chemin | Journal JSONL des dossiers de décision. |
+| `challenge_set` | chemin | Jeu d'interrogatoire (YAML). |
+| `min_score` | nombre 0–1 | Score d'explicabilité minimal. |
+| `sampling` | objet | `every` (ex. `P1M`), `size` : interrogatoire rejoué sur un échantillon (niveau 4). |
+
+## 6. Règles de validation
 
 1. `profile` doit valoir `platon.profile.v1`.
 2. Les champs exigés dépendent de `autonomy_level` (voir `autonomie.md`).
@@ -144,7 +158,9 @@ Les chemins de fichiers sont relatifs à la racine du BASE.
 8. `credential: shared-key` à partir du niveau 2 → erreur.
 9. Fiabilité estimée (`step_reliability_target ^ max_steps`) < 0,8 → avertissement.
 10. Tout chemin déclaré doit exister.
+11. Le canvas couvre les six piliers ; une section sans renvoi `→` déclenche un avertissement.
+12. Dès le niveau 2, `challenge.decision_record` vaut `required`.
 
-## 6. Versionnement
+## 7. Versionnement
 
 Même règle que BASE : l'identifiant ne change qu'avec une rupture. Un ajout rétrocompatible reste `v1`.

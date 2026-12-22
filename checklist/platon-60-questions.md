@@ -5,6 +5,10 @@ Chaque question de la checklist historique est rangée à l'un de deux niveaux :
 - **Org** : réponse unique pour l'organisation, dans `.platon/registre.md`.
 - **Agent** : réponse propre à chaque agent, dans le bloc `platon:` de son `AGENT.md`.
 
+Le pilier A s'appelle « Accountabilité » comme dans le canvas PlatoPlay (la checklist d'origine parlait d'« Assurabilité »).
+
+Les 12 questions du canvas, plus synthétiques, sont traitées dans [`../spec/questionnement.md`](../spec/questionnement.md).
+
 Le validateur produit une fiche par agent ; les questions « Org » sont vérifiées par la présence et la date de revue du registre.
 
 ## P — Principes
@@ -37,7 +41,7 @@ Le validateur produit une fiche par agent ; les questions « Org » sont vérifi
 | L9 | Comment intègre-t-on les conseils juridiques ? | Org | registre § Expertise |
 | L10 | Partenariats avec des experts juridiques ? | Org | registre § Expertise |
 
-## A — Assurabilité
+## A — Accountabilité
 
 | # | Question | Niveau | Destination |
 |---|---|---|---|

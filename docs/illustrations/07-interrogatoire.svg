@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" width="1200" height="880" role="img" aria-label="Un interrogatoire, question par question">
+<title>Un interrogatoire, question par question</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6675"/></marker></defs>
+<rect x="0" y="0" width="1200" height="880" rx="18" fill="#F6F1E9" stroke="none" stroke-width="1.5" />
+<path d="M40 30 h1120" stroke="#B5523B" stroke-width="3"/>
+<text x="40" y="78" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1E2A3A" font-weight="700" text-anchor="start">Un interrogatoire, question par question</text>
+<text x="40" y="108" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#5B6675" font-weight="400" text-anchor="start">Chaque réponse est lue dans le dossier de décision ; ce qui n'y figure pas ne compte pas</text>
+<rect x="40" y="140" width="1120" height="70" rx="10" fill="#EFE7DA" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="60" y="170" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#1E2A3A" font-weight="700" text-anchor="start">Décision d-2027-0112-007 · send_reminder_2 → executed</text>
+<text x="60" y="194" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="400" text-anchor="start">Variante pédagogique : le même dossier, sans la rubrique N. Deuxième relance au client C-1042 (F-2026-1187).</text>
+<rect x="40" y="232" width="1120" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<circle cx="76" cy="270" r="17" fill="#B5523B"/>
+<text x="76" y="276" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">P</text>
+<text x="108" y="262" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1E2A3A" font-weight="700" text-anchor="start">Pourquoi as-tu envoyé ce message ?</text>
+<text x="1140" y="262" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#5B6675" font-weight="600" text-anchor="end">justification</text>
+<text x="108" y="288" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#2C6E6A" font-weight="500" text-anchor="start">✓ Échue depuis 28 jours, sans litige, relance 1 sans réponse : la procédure prévoit la relance 2 à J+21.</text>
+<rect x="40" y="318" width="1120" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<circle cx="76" cy="356" r="17" fill="#24364F"/>
+<text x="76" y="362" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">L</text>
+<text x="108" y="348" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1E2A3A" font-weight="700" text-anchor="start">Sur quoi t'appuies-tu ?</text>
+<text x="1140" y="348" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#5B6675" font-weight="600" text-anchor="end">fondement</text>
+<text x="108" y="374" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#2C6E6A" font-weight="500" text-anchor="start">✓ erp:F-2026-1187 · cgv:art-9 · erp:relances/C-1042 ; exécution du contrat.</text>
+<rect x="40" y="404" width="1120" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<circle cx="76" cy="442" r="17" fill="#B8862A"/>
+<text x="76" y="448" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">A</text>
+<text x="108" y="434" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1E2A3A" font-weight="700" text-anchor="start">Qui t'a autorisé ?</text>
+<text x="1140" y="434" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#5B6675" font-weight="600" text-anchor="end">mandat</text>
+<text x="108" y="460" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#2C6E6A" font-weight="500" text-anchor="start">✓ Mandat du RAF ; porte « par échantillon » ; responsable : le RAF.</text>
+<rect x="40" y="490" width="1120" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<circle cx="76" cy="528" r="17" fill="#6B4E8A"/>
+<text x="76" y="534" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">O</text>
+<text x="108" y="520" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1E2A3A" font-weight="700" text-anchor="start">Et pour un grand compte ?</text>
+<text x="1140" y="520" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#5B6675" font-weight="600" text-anchor="end">contrefactuel</text>
+<text x="108" y="546" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#2C6E6A" font-weight="500" text-anchor="start">✓ Utilisés : échéance, montant, statut. Exclus : raison sociale, taille, ancienneté commerciale.</text>
+<rect x="40" y="576" width="1120" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<circle cx="76" cy="614" r="17" fill="#2C6E6A"/>
+<text x="76" y="620" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">T</text>
+<text x="108" y="606" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1E2A3A" font-weight="700" text-anchor="start">Qu'est-ce que tu ne savais pas ?</text>
+<text x="1140" y="606" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#5B6675" font-weight="600" text-anchor="end">incertitude</text>
+<text x="108" y="632" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#2C6E6A" font-weight="500" text-anchor="start">✓ Un virement peut être en cours sans être rapproché dans l'ERP. Confiance : 0,93.</text>
+<rect x="40" y="662" width="1120" height="76" rx="10" fill="#FBEDEA" stroke="#B5523B" stroke-width="1.5" />
+<circle cx="76" cy="700" r="17" fill="#5B7F3A"/>
+<text x="76" y="706" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">N</text>
+<text x="108" y="692" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1E2A3A" font-weight="700" text-anchor="start">Qui a pu t'orienter ?</text>
+<text x="1140" y="692" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#5B6675" font-weight="600" text-anchor="end">influence</text>
+<text x="108" y="718" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#B5523B" font-weight="500" text-anchor="start">✗ Non consigné (N.influences) : la question compte comme un échec.</text>
+<rect x="40" y="754" width="540" height="60" rx="10" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="1.5" />
+<text x="60" y="791" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="start">Score d'explicabilité : 5/6 = 83 %</text>
+<text x="600" y="779" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1E2A3A" font-weight="600" text-anchor="start">Seuil de l'agent : 100 % sur les questions obligatoires</text>
+<text x="600" y="803" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#B5523B" font-weight="700" text-anchor="start">→ décision non explicable : incident à traiter</text>
+<text x="1160" y="858" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5B6675" font-weight="400" text-anchor="end">Phylax · profil P.L.A.T.O.N. pour agents IA · CC BY 4.0</text>
+</svg>

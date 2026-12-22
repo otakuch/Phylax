@@ -16,7 +16,7 @@ Générée le 2026-12-22 par `tools/platon_validate.py`. Ne pas modifier à la m
 |---|---|---|---|
 | P | Principes | charter, red_lines, refusal_scenarios | — |
 | L | Légalité | jurisdiction, ai_act_role, risk_class, personal_data, legal_basis | — |
-| A | Assurabilité | owner, escalation, human_gates, kill_switch, blast_radius, action_log, incident_process | — |
+| A | Accountabilité | owner, escalation, human_gates, kill_switch, blast_radius, action_log, incident_process | — |
 | T | Transparence | disclosure, trace, explanation | — |
 | O | Objectivité | eval_set, thresholds, data_provenance | — |
 | N | Neutralité | model_providers, portability, conflicts_of_interest | — |
@@ -24,6 +24,7 @@ Générée le 2026-12-22 par `tools/platon_validate.py`. Ne pas modifier à la m
 | + | Exécution | max_steps, step_reliability_target, orchestration | — |
 | + | Apprentissage | mode | — |
 | + | Interfaces | consumes | — |
+| ? | Questionnement | canvas, decision_record, decision_log, challenge_set, min_score | — |
 
 ## Avertissements
 
