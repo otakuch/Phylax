@@ -31,7 +31,7 @@
 <text x="530" y="550" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="400" text-anchor="start">formation, veille juridique,</text>
 <text x="530" y="572" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="400" text-anchor="start">incidents, fournisseurs…</text>
 <rect x="510" y="200" width="260" height="230" rx="10" fill="#24364F" stroke="#24364F" stroke-width="1.5" />
-<text x="640" y="236" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">platon_validate.py</text>
+<text x="640" y="236" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">phylax validate</text>
 <text x="535" y="274" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E6ECF3" font-weight="400" text-anchor="start">• exigences selon l'autonomie</text>
 <text x="535" y="302" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E6ECF3" font-weight="400" text-anchor="start">• règles conditionnelles</text>
 <text x="535" y="330" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E6ECF3" font-weight="400" text-anchor="start">  (risque, données, poids…)</text>

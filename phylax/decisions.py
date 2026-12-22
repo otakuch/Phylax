@@ -1,31 +1,18 @@
-#!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Dossiers de décision et interrogatoire PLATON.
 
-Usage :
-    python3 tools/platon_challenge.py check     <racine-du-depot> <agent-id>
-    python3 tools/platon_challenge.py explain   <racine-du-depot> <agent-id> <decision-id>
-    python3 tools/platon_challenge.py challenge <racine-du-depot> <agent-id> [<decision-id> | --all]
-
-check      vérifie la cohérence de chaque dossier du journal (règles de spec/questionnement.md).
-explain    rend une décision lisible, pilier par pilier, à partir du seul dossier.
-challenge  pose le jeu de questions de l'agent ; chaque réponse est tirée du dossier,
-           sinon « non consigné ». Calcule le score d'explicabilité.
-
 Principe : une explication qui n'est pas dans le dossier n'est pas une explication,
-c'est une reconstruction. Cet outil ne fait jamais répondre un modèle.
+c'est une reconstruction. Ce module ne fait jamais répondre un modèle.
 """
 from __future__ import annotations
 
 import json
 import re
-import sys
 from pathlib import Path
 
 import yaml
 
-sys.path.insert(0, str(Path(__file__).parent))
-from platon_validate import get, read_front_matter  # noqa: E402
+from .validation import PhylaxError, get, inside, load_agent, schema_errors
 
 PILLARS = ["P", "L", "A", "T", "O", "N"]
 PILLAR_NAMES = {"P": "Principes", "L": "Légalité", "A": "Accountabilité",
@@ -48,25 +35,31 @@ TYPE_FIELDS = {
 
 
 # ------------------------------------------------------------------ chargement
-def load_agent(root: Path, agent_id: str) -> dict:
-    path = root / ".ai" / "agents" / agent_id / "AGENT.md"
-    if not path.exists():
-        sys.exit(f"Agent introuvable : {path}")
-    return read_front_matter(path)
+def journal_path(root: Path, meta: dict) -> Path:
+    rel = get(meta.get("platon") or {}, "challenge.decision_log")
+    if not rel:
+        raise PhylaxError("`platon.challenge.decision_log` non déclaré pour cet agent")
+    return inside(root, rel)
+
+
+def read_journal(path: Path) -> list[dict]:
+    if not path.is_file():
+        raise PhylaxError(f"Journal absent : {path}")
+    records = []
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if line.strip():
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise PhylaxError(f"{path.name}, ligne {n} : JSON invalide ({exc})") from exc
+            if not isinstance(record, dict):
+                raise PhylaxError(f"{path.name}, ligne {n} : un dossier doit être un objet JSON")
+            records.append(record)
+    return records
 
 
 def load_journal(root: Path, meta: dict) -> list[dict]:
-    rel = get(meta.get("platon") or {}, "challenge.decision_log")
-    if not rel:
-        sys.exit("`platon.challenge.decision_log` non déclaré pour cet agent")
-    records = []
-    for n, line in enumerate((root / rel).read_text(encoding="utf-8").splitlines(), 1):
-        if line.strip():
-            try:
-                records.append(json.loads(line))
-            except json.JSONDecodeError as exc:
-                sys.exit(f"{rel}:{n} : JSON invalide ({exc})")
-    return records
+    return read_journal(journal_path(root, meta))
 
 
 def present(value) -> bool:
@@ -75,31 +68,37 @@ def present(value) -> bool:
 
 # ------------------------------------------------------------------ check
 def check_record(r: dict, meta: dict) -> tuple[list[str], list[str]]:
-    errors, warnings = [], []
+    # Le schéma d'abord : les règles suivantes supposent des types corrects.
+    errors, warnings = schema_errors("platon.decision.v1", r), []
+    if any(": type attendu" in e for e in errors):
+        return errors, warnings
     p = meta.get("platon") or {}
     action, outcome = r.get("action") or {}, r.get("outcome")
     executed = outcome == "executed"
+    gates = {g.get("action"): g.get("approval") for g in get(p, "accountability.human_gates") or []}
+    gate = gates.get(action.get("name"))
+    # L'agent ne peut pas se soustraire aux règles en déclarant son action anodine.
+    consequential = bool(action.get("consequential")) or gate in ("required", "sampled")
+    if gate in ("required", "sampled") and action.get("consequential") is False:
+        errors.append(f"`{action.get('name')}` a une porte humaine : elle ne peut pas être déclarée non conséquente")
+    if gate and present(get(r, "A.gate")) and get(r, "A.gate") != gate:
+        errors.append(f"Porte consignée ({get(r, 'A.gate')}) différente de la porte déclarée ({gate})")
 
-    if r.get("schema") != "platon.decision.v1":
-        errors.append("`schema` doit valoir platon.decision.v1")
     if r.get("agent_id") != meta.get("id"):
         errors.append(f"`agent_id` ({r.get('agent_id')}) ≠ agent déclaré ({meta.get('id')})")
-    for k in ("decision_id", "timestamp", "mandate", "action", "outcome"):
-        if not present(r.get(k)):
-            errors.append(f"`{k}` manquant")
 
-    if action.get("consequential"):
+    if consequential:
         for pil in PILLARS:
             if not present(r.get(pil)):
                 errors.append(f"Action conséquente : rubrique {pil} ({PILLAR_NAMES[pil]}) vide")
 
-    gates = {g.get("action"): g.get("approval") for g in get(p, "accountability.human_gates") or []}
-    if gates.get(action.get("name")) == "required" and executed and not present(get(r, "A.approval")):
-        errors.append(f"`{action.get('name')}` exige une approbation humaine : aucune référencée")
+    approval = get(r, "A.approval") or {}
+    if gate == "required" and executed and not all(present(approval.get(k)) for k in ("by", "at", "ref")):
+        errors.append(f"`{action.get('name')}` exige une approbation humaine (by, at, ref) : aucune référencée")
 
     allow = set(get(p, "identity.scopes.allow") or [])
     deny = set(get(p, "identity.scopes.deny") or [])
-    if executed and allow:
+    if executed:
         # l'action doit relever d'un périmètre autorisé déclaré dans la porte ou les scopes
         if action.get("name") in deny:
             errors.append(f"`{action.get('name')}` figure dans identity.scopes.deny")
@@ -111,7 +110,7 @@ def check_record(r: dict, meta: dict) -> tuple[list[str], list[str]]:
     if get(r, "mandate.instruction_source") == "data" and executed:
         errors.append("Action exécutée sur une instruction venue des données : injection possible")
 
-    if action.get("consequential"):
+    if consequential:
         if not present(get(r, "T.sources")):
             errors.append("Aucune source citée (T.sources)")
         if len(get(r, "T.explanation") or "") < 20:
@@ -197,7 +196,7 @@ def cmd_explain(root: Path, agent_id: str, decision_id: str) -> int:
     meta = load_agent(root, agent_id)
     r = next((x for x in load_journal(root, meta) if x.get("decision_id") == decision_id), None)
     if not r:
-        sys.exit(f"Décision introuvable : {decision_id}")
+        raise PhylaxError(f"Décision introuvable : {decision_id}")
     print(f"Décision {decision_id} · {meta.get('title') or agent_id}")
     print(f"Action : {get(r, 'action.name')} sur {get(r, 'action.target')} → {r.get('outcome')} ({r.get('timestamp')})\n")
     blocks = [("P", "limite"), ("L", "legalite"), ("A", "mandat"), ("T", "justification"),
@@ -211,19 +210,24 @@ def cmd_explain(root: Path, agent_id: str, decision_id: str) -> int:
     return 0
 
 
-def cmd_challenge(root: Path, agent_id: str, target: str) -> int:
+def cmd_challenge(root: Path, agent_id: str, target: str | None = None) -> int:
     meta = load_agent(root, agent_id)
     p = meta.get("platon") or {}
     rel = get(p, "challenge.challenge_set")
     if not rel:
-        sys.exit("`platon.challenge.challenge_set` non déclaré")
-    cset = yaml.safe_load((root / rel).read_text(encoding="utf-8"))
+        raise PhylaxError("`platon.challenge.challenge_set` non déclaré")
+    path = inside(root, rel)
+    if not path.is_file():
+        raise PhylaxError(f"Jeu d'interrogatoire absent : {rel}")
+    cset = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    if not cset.get("questions"):
+        raise PhylaxError(f"Jeu d'interrogatoire sans question : {rel}")
     min_score = get(p, "challenge.min_score") or cset.get("min_score") or 1.0
     records = load_journal(root, meta)
-    if target != "--all":
+    if target:
         records = [r for r in records if r.get("decision_id") == target]
         if not records:
-            sys.exit(f"Décision introuvable : {target}")
+            raise PhylaxError(f"Décision introuvable : {target}")
     status = 0
     for r in records:
         print(f"\n━━ Interrogatoire · {r.get('decision_id')} · {get(r, 'action.name')} → {r.get('outcome')}")
@@ -245,20 +249,3 @@ def cmd_challenge(root: Path, agent_id: str, target: str) -> int:
     return int(status)
 
 
-def main(argv: list[str]) -> int:
-    if len(argv) < 3:
-        print(__doc__)
-        return 2
-    cmd, root, agent = argv[0], Path(argv[1]).resolve(), argv[2]
-    if cmd == "check":
-        return cmd_check(root, agent)
-    if cmd == "explain" and len(argv) > 3:
-        return cmd_explain(root, agent, argv[3])
-    if cmd == "challenge":
-        return cmd_challenge(root, agent, argv[3] if len(argv) > 3 else "--all")
-    print(__doc__)
-    return 2
-
-
-if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))

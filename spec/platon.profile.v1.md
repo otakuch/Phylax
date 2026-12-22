@@ -1,6 +1,6 @@
 # Spécification `platon.profile.v1`
 
-Statut : brouillon v0.1.
+Statut : brouillon v0.6.
 
 ## 1. Portée
 
@@ -18,7 +18,7 @@ Chaque fichier Phylax (agent, charte, canvas, évaluation, registre…) commence
 | `description` | oui | Une phrase : ce que contient le fichier. |
 | `title` | non | Titre lisible. |
 | `use_when` | non | Pour un agent : dans quelle situation il intervient. |
-| `status` | non | `draft`, `active` ou `retired` (cycle de vie). |
+| `status` | non | `draft`, `active`, `suspended` ou `retired`. La porte `phylax record` n'autorise que les agents `active` : passer une fiche à `suspended` arrête l'agent. |
 | `review_by` | non | Date de revue (veille, réévaluation périodique). |
 | `confidential` | non | `true` si le contenu ne doit pas être transmis à un modèle distant. |
 
@@ -169,6 +169,10 @@ Voir [`questionnement.md`](questionnement.md).
 10. Tout chemin déclaré doit exister.
 11. Le canvas couvre les six piliers ; une section sans renvoi `→` déclenche un avertissement.
 12. Dès le niveau 2, `challenge.decision_record` vaut `required`.
+13. Le bloc `platon:` respecte le schéma JSON (types et valeurs permises).
+14. Aucun passage « À COMPLÉTER » ne subsiste dans la fiche ni dans les fichiers qu'elle cite.
+15. Les chemins déclarés restent à l'intérieur du dépôt.
+16. Un registre de l'organisation absent, incomplet ou à revoir déclenche un avertissement.
 
 ## 7. Versionnement
 

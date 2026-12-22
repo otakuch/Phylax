@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phylax-platon"
+description = "Déclarer, valider et auditer des agents IA selon le cadre P.L.A.T.O.N."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0 AND CC-BY-4.0"
+license-files = ["LICENSE", "LICENSING.md"]
+authors = [{ name = "Naully Nicolas" }]
+keywords = ["ai-governance", "ai-agents", "audit", "ai-act"]
+dependencies = ["pyyaml>=6", "jsonschema>=4.18"]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://otakuch.github.io/Phylax/"
+Repository = "https://github.com/otakuch/phylax"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+phylax = "phylax.cli:main"
+
+[tool.setuptools]
+packages = ["phylax", "phylax._schema", "phylax._templates", "phylax._skills"]
+
+# Les schémas, gabarits et skills restent à la racine du dépôt et sont livrés dans le paquet.
+[tool.setuptools.package-dir]
+"phylax" = "phylax"
+"phylax._schema" = "schema"
+"phylax._templates" = "templates"
+"phylax._skills" = "skills"
+
+[tool.setuptools.package-data]
+"phylax._schema" = ["*.json"]
+"phylax._templates" = ["*"]
+"phylax._skills" = ["*/SKILL.md", "*/references/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "phylax.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

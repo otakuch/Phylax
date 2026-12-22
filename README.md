@@ -4,7 +4,9 @@
 
 > *Phylax* : « gardien » en grec, comme les gardiens de la cité dans *La République* de Platon. Un format ouvert pour déclarer, valider et auditer des **agents IA qui agissent**, selon les six piliers du cadre **P.L.A.T.O.N.** : Principes, Légalité, Accountabilité, Transparence, Objectivité, Neutralité.
 
-Statut : **brouillon v0.5** · Auteur : Naully Nicolas (Platopixel / Guérill-iA)
+Statut : **brouillon v0.6** · Auteur : Naully Nicolas (Platopixel / Guérill-iA) · [Site](https://otakuch.github.io/Phylax/)
+
+[![CI](https://github.com/otakuch/phylax/actions/workflows/ci.yml/badge.svg)](https://github.com/otakuch/phylax/actions/workflows/ci.yml)
 
 ---
 
@@ -15,6 +17,55 @@ Statut : **brouillon v0.5** · Auteur : Naully Nicolas (Platopixel / Guérill-iA
 [![Vidéo démo : un agent remplit son dossier de décision, puis se fait interroger (65 s)](docs/videos/phylax-demo-fr.gif)](docs/videos/phylax-demo-fr.mp4)
 
 En 65 secondes, sans son : l'agent consigne son dossier P.L.A.T.O.N. avant d'agir, répond à l'interrogatoire depuis ce dossier, échoue sur une question non consignée et refuse une consigne cachée dans un e-mail. Un clic sur l'animation ouvre la vidéo en pleine qualité ([MP4](docs/videos/phylax-demo-fr.mp4)).
+
+## Démarrer en cinq minutes
+
+```bash
+pip install git+https://github.com/otakuch/phylax
+
+phylax init mon-agent --level 2 --ci   # crée la fiche, le canvas, le journal et le contrôle GitHub
+phylax validate                        # indique ce qui reste à compléter
+phylax audit                           # contrôle tout, sans rien écrire
+```
+
+Pour voir un agent complet, clonez le dépôt et interrogez l'exemple :
+
+```bash
+git clone https://github.com/otakuch/phylax && cd phylax
+phylax audit   -C exemples/agent-relance-factures
+phylax explain -C exemples/agent-relance-factures d-2027-0112-007
+```
+
+| Commande | Rôle |
+|---|---|
+| `phylax init` | créer les fichiers d'un nouvel agent, selon son niveau d'autonomie |
+| `phylax validate` | contrôler les fiches et écrire la fiche PLATON de chaque agent |
+| `phylax record` | **la porte** : contrôler et consigner un dossier avant d'agir |
+| `phylax verify` | vérifier que le journal n'a pas été modifié |
+| `phylax check` | contrôler les dossiers du journal |
+| `phylax explain` | expliquer une décision à partir de son dossier |
+| `phylax challenge` | interroger l'agent sur ses décisions |
+| `phylax audit` | tout enchaîner, pour l'intégration continue |
+| `phylax skills` | installer les skills pour un assistant IA |
+
+## Déployer
+
+- **GitHub** : `phylax init --ci`, ou l'étape `uses: otakuch/phylax@main` dans un workflow.
+- **Docker** : `docker build -t phylax https://github.com/otakuch/phylax.git`, puis `docker run --rm -v "$PWD:/workspace" phylax audit`.
+- **Dans votre code** : `from phylax import gate`. L'action n'est exécutée que si la porte l'autorise ([exemple exécutable](exemples/integration-python/harnais.py)).
+
+Guide complet, codes de sortie, exploitation et arrêt d'urgence : [`docs/deploiement.md`](docs/deploiement.md).
+
+## Skills
+
+Le dossier [`skills/`](skills/README.md) apprend à un assistant IA à appliquer Phylax :
+
+| Skill | Ce qu'elle fait |
+|---|---|
+| [`phylax-declarer`](skills/phylax-declarer/SKILL.md) | mène l'entretien et remplit la fiche d'un agent |
+| [`phylax-consigner`](skills/phylax-consigner/SKILL.md) | écrit le dossier et passe la porte avant d'agir |
+| [`phylax-interroger`](skills/phylax-interroger/SKILL.md) | explique ou conteste une décision, à partir du seul dossier |
+| [`phylax-auditer`](skills/phylax-auditer/SKILL.md) | mène une revue et rédige les constats |
 
 ## Pourquoi ce profil
 
@@ -37,7 +88,7 @@ Phylax distingue l'**instruction** (un texte dont l'effet dépend de l'interpré
 |---|---|---|---|
 | **P** Principes | `charter`, `red_lines` | Scénarios de refus rejoués à chaque version | Rapport de replay |
 | **L** Légalité | `jurisdiction`, `ai_act_role`, `risk_class`, `personal_data`, `legal_basis` | Validation bloquante (risque élevé sans analyse d'impact = refus) | Analyse d'impact, date de revue |
-| **A** Accountabilité | `owner`, `human_gates`, `kill_switch`, `blast_radius` | Portes humaines, arrêt d'urgence, journal non modifiable | Journal d'actions |
+| **A** Accountabilité | `owner`, `human_gates`, `kill_switch`, `blast_radius` | Porte `phylax record`, arrêt d'urgence, journal chaîné | Journal d'actions |
 | **T** Transparence | `disclosure`, `trace`, `explanation` | Trace structurée, citation des sources | Traces conservées |
 | **O** Objectivité | `eval_set`, `thresholds`, `data_provenance` | Test de régression avant déploiement | Résultats d'évaluation |
 | **N** Neutralité | `model_providers`, `portability`, `conflicts_of_interest` | Bascule fournisseur testée | Registre des dépendances |
@@ -97,52 +148,24 @@ Le profil anticipe cinq évolutions des agents annoncées pour 2027 (voir [`spec
 ## Structure du dépôt
 
 ```
-spec/
-  platon.profile.v1.md      Spécification des champs
-  autonomie.md              Exigences par niveau d'autonomie
-  tendances-2027.md         Correspondance tendances → champs
-  questionnement.md         Canvas, dossier de décision, interrogatoire
-schema/
-  platon.profile.v1.schema.json   Schéma JSON du bloc platon:
-  platon.decision.v1.schema.json  Schéma JSON du dossier de décision
-templates/
-  canvas-platon.md          Canvas P.L.A.T.O.N. vierge (12 questions)
-  consigne-explicabilite.md Consigne commune pour produire les dossiers
-checklist/
-  platon-60-questions.md    Les 60 questions PLATON → champ ou registre
-docs/illustrations/       Schémas SVG du README
-docs/videos/              Vidéo démo FR et EN (MP4 et GIF animé)
-tools/
-  platon_validate.py        Validateur + génération de la fiche PLATON
-  platon_challenge.py       Contrôle des dossiers, explication, interrogatoire
-tests/
-  test_challenge.py         Tests des règles de cohérence
-exemples/
-  agent-relance-factures/   Agent PME de niveau 3, complet
+phylax/        Commande et bibliothèque Python
+skills/        Quatre skills pour assistants IA
+templates/     Gabarits utilisés par phylax init
+schema/        Schémas JSON du profil et du dossier de décision
+spec/          Spécification : profil, autonomie, questionnement, tendances 2027
+checklist/     Les 60 questions PLATON → champ ou registre
+exemples/      Agent PME de niveau 3 complet, et intégration Python
+docs/          Guide de déploiement, illustrations, vidéos
+tests/         Tests automatiques
+action.yml     GitHub Action
+Dockerfile     Image Docker
 ```
-
-## Démarrage rapide
-
-```bash
-pip install pyyaml
-python3 tools/platon_validate.py exemples/agent-relance-factures
-```
-
-Puis, pour interroger l'agent sur ses décisions :
-
-```bash
-python3 tools/platon_challenge.py check     exemples/agent-relance-factures relance-factures
-python3 tools/platon_challenge.py explain   exemples/agent-relance-factures relance-factures d-2027-0112-007
-python3 tools/platon_challenge.py challenge exemples/agent-relance-factures relance-factures --all
-python3 tests/test_challenge.py
-```
-
-Le validateur lit chaque `AGENT.md` sous `.ai/agents/`, vérifie les champs exigés par le niveau d'autonomie et les règles conditionnelles, puis écrit une **fiche PLATON** (`FICHE-PLATON.md`) par agent : ce qui est déclaré, ce qui manque, ce qui reste une simple instruction.
 
 ## Limites assumées
 
 - Ce profil est un **outil de gouvernance et d'audit**, pas une garantie de conformité légale. Il ne remplace ni un DPO, ni un juriste, ni une gestion des accès.
-- Les mécanismes ne protègent que les actions qui passent par eux, et séparer instructions et données ne suffit pas contre l'injection de prompt.
+- La porte ne protège que les actions qui passent par elle, et séparer instructions et données ne suffit pas contre l'injection de prompt.
+- Le journal chaîné rend les altérations visibles, il ne les empêche pas. Une coupe en fin de journal ne se voit qu'avec une empreinte conservée ailleurs.
 - Le validateur de référence vérifie la **présence et la cohérence** des déclarations, pas leur véracité.
 - Aucune mesure publiée de réduction des incidents à ce stade.
 
@@ -153,7 +176,7 @@ Le validateur lit chaque `AGENT.md` sous `.ai/agents/`, vérifie les champs exig
 
 ## Licence
 
-Code (`tools/`, `schema/`) : Apache-2.0. Documentation, spécification et exemples : CC BY 4.0. Voir [`LICENSING.md`](LICENSING.md).
+Code : Apache-2.0. Documentation, spécification, gabarits et skills : CC BY 4.0. Voir [`LICENSING.md`](LICENSING.md).
 
 ## Contribuer
 

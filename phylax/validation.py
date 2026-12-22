@@ -1,28 +1,20 @@
-#!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Validateur de référence du profil platon.profile.v1.
+"""Validation des fiches d'agent (profil platon.profile.v1).
 
-Usage :
-    python3 tools/platon_validate.py <racine-du-depot> [--no-fiche]
-
-Lit chaque .ai/agents/<id>/AGENT.md, vérifie le bloc `platon:` selon le niveau
-d'autonomie et les règles conditionnelles, puis écrit FICHE-PLATON.md à côté
-de chaque agent. Code de sortie : 0 si aucune erreur, 1 sinon.
-
-Ce validateur vérifie la présence et la cohérence des déclarations, pas leur
-véracité.
+Vérifie la présence et la cohérence des déclarations, pas leur véracité.
 """
 from __future__ import annotations
 
+import json
 import re
-import sys
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 
-try:
-    import yaml
-except ImportError:  # pragma: no cover
-    sys.exit("PyYAML requis : pip install pyyaml")
+import yaml
+from jsonschema import Draft202012Validator
+
+from .resources import resource_dir
 
 PROFILE = "platon.profile.v1"
 
@@ -65,6 +57,71 @@ PILLARS = [
 ]
 
 RELIABILITY_FLOOR = 0.8
+PLACEHOLDER = "À COMPLÉTER"
+REGISTRY = ".platon/registre.md"
+
+
+class PhylaxError(Exception):
+    """Erreur d'usage, affichée telle quelle à l'utilisateur."""
+
+
+@lru_cache
+def _validator(name: str) -> Draft202012Validator:
+    schema = json.loads((resource_dir("schema") / f"{name}.schema.json").read_text(encoding="utf-8"))
+    return Draft202012Validator(schema)
+
+
+def schema_errors(name: str, data: dict) -> list[str]:
+    """Écarts au schéma JSON. Les champs encore à compléter sont signalés ailleurs."""
+    plain = json.loads(json.dumps(data, default=str))
+    out = []
+    for e in sorted(_validator(name).iter_errors(plain), key=lambda e: [str(x) for x in e.absolute_path]):
+        if isinstance(e.instance, str) and PLACEHOLDER in e.instance:
+            continue
+        where = ".".join(str(x) for x in e.absolute_path) or "(racine)"
+        if e.validator == "enum":
+            detail = f"valeur « {e.instance} » hors de {', '.join(map(str, e.validator_value))}"
+        elif e.validator == "type":
+            detail = f"type attendu : {e.validator_value}"
+        elif e.validator == "required":
+            absent = [k for k in e.validator_value if k not in e.instance]
+            detail = f"champ manquant : {', '.join(absent)}"
+        else:
+            detail = e.message
+        out.append(f"Schéma, `{where}` : {detail}")
+    return list(dict.fromkeys(out))
+
+
+def placeholders(value, prefix="") -> list[str]:
+    """Chemins des champs qui contiennent encore « À COMPLÉTER »."""
+    if isinstance(value, dict):
+        return [x for k, v in value.items() for x in placeholders(v, f"{prefix}.{k}" if prefix else str(k))]
+    if isinstance(value, list):
+        return list(dict.fromkeys(x for v in value for x in placeholders(v, prefix)))
+    return [prefix] if isinstance(value, str) and PLACEHOLDER in value else []
+
+
+def inside(root: Path, rel: str) -> Path:
+    """Chemin sous la racine ; refuse une déclaration qui en sort."""
+    path = (root / rel).resolve()
+    if not path.is_relative_to(root.resolve()):
+        raise PhylaxError(f"Chemin hors du dépôt : {rel}")
+    return path
+
+
+def agent_ids(root: Path) -> list[str]:
+    return sorted(p.parent.name for p in root.glob(".ai/agents/*/AGENT.md"))
+
+
+def load_agent(root: Path, agent_id: str) -> dict:
+    path = root / ".ai" / "agents" / agent_id / "AGENT.md"
+    if not path.is_file():
+        known = ", ".join(agent_ids(root)) or "aucun"
+        raise PhylaxError(f"Agent introuvable : {agent_id} (agents présents : {known})")
+    try:
+        return read_front_matter(path)
+    except (ValueError, yaml.YAMLError) as exc:
+        raise PhylaxError(f"{path} : en-tête illisible ({exc})") from exc
 
 
 def get(data: dict, dotted: str):
@@ -82,12 +139,12 @@ def is_empty(value) -> bool:
 
 def read_front_matter(path: Path) -> dict:
     text = path.read_text(encoding="utf-8")
-    if not text.startswith("---"):
-        raise ValueError("front matter absent")
-    _, fm, _ = text.split("---", 2)
-    data = yaml.safe_load(fm) or {}
+    m = re.match(r"---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|$)", text.lstrip("\ufeff"), re.S)
+    if not m:
+        raise ValueError("en-tête YAML absent ou non fermé")
+    data = yaml.safe_load(m.group(1)) or {}
     if not isinstance(data, dict):
-        raise ValueError("front matter invalide")
+        raise ValueError("l'en-tête doit être une liste de champs")
     return data
 
 
@@ -112,10 +169,13 @@ def validate(meta: dict, root: Path) -> tuple[list[str], list[str], dict]:
         errors.append(f"`platon.profile` doit valoir `{PROFILE}`")
 
     level = p.get("autonomy_level")
-    if not isinstance(level, int) or not 0 <= level <= 4:
+    if isinstance(level, bool) or not isinstance(level, int) or not 0 <= level <= 4:
         errors.append("`platon.autonomy_level` doit être un entier de 0 à 4")
         return errors, warnings, info
     info["level"] = level
+    errors += schema_errors("platon.profile.v1", p)
+    for field in placeholders(meta):
+        errors.append(f"`{field.removeprefix('platon.')}` reste à compléter")
 
     # Exigences cumulatives
     missing = []
@@ -178,15 +238,47 @@ def validate(meta: dict, root: Path) -> tuple[list[str], list[str], dict]:
     elif isinstance(review, date) and review < date.today():
         warnings.append(f"Date de revue dépassée ({review})")
 
-    # Chemins
+    # Fichiers référencés : présents, dans le dépôt, et remplis
     for field in PATH_FIELDS:
         value = get(p, field)
-        if isinstance(value, str) and not (root / value).exists():
+        if not isinstance(value, str) or PLACEHOLDER in value:
+            continue
+        try:
+            target = inside(root, value)
+        except PhylaxError as exc:
+            errors.append(f"`{field}` : {exc}")
+            continue
+        if not target.is_file():
             errors.append(f"`{field}` pointe vers un fichier absent : {value}")
+        elif field != "challenge.decision_log":
+            n = target.read_text(encoding="utf-8").count(PLACEHOLDER)
+            if n:
+                errors.append(f"{value} : {n} passage(s) à compléter")
+
+    card = root / ".ai/agents" / str(meta.get("id")) / "AGENT.md"
+    if card.is_file():
+        n = re.sub(r"\A---.*?\n---", "", card.read_text(encoding="utf-8"), count=1, flags=re.S).count(PLACEHOLDER)
+        if n:
+            errors.append(f"Corps de la fiche : {n} passage(s) à compléter")
+
+    # Registre de l'organisation (questions PLATON communes à tous les agents)
+    registry = root / REGISTRY
+    if not registry.is_file():
+        warnings.append(f"Registre de l'organisation absent ({REGISTRY})")
+    else:
+        if PLACEHOLDER in registry.read_text(encoding="utf-8"):
+            warnings.append(f"Registre de l'organisation incomplet ({REGISTRY})")
+        try:
+            due = read_front_matter(registry).get("review_by")
+        except (ValueError, yaml.YAMLError):
+            due = None
+            warnings.append(f"En-tête du registre illisible ({REGISTRY})")
+        if isinstance(due, date) and due < date.today():
+            warnings.append(f"Revue du registre dépassée ({due})")
 
     # Canvas : chaque pilier répondu, avec un renvoi vers un champ ou un fichier
     canvas = get(p, "challenge.canvas")
-    if isinstance(canvas, str) and (root / canvas).exists():
+    if isinstance(canvas, str) and (root / canvas).is_file():
         text = (root / canvas).read_text(encoding="utf-8")
         sections = re.split(r"^## ", text, flags=re.M)[1:]
         found = {sec[:1]: sec for sec in sections if sec[:1] in "PLATON"}
@@ -194,6 +286,8 @@ def validate(meta: dict, root: Path) -> tuple[list[str], list[str], dict]:
             sec = found.get(code)
             if sec is None:
                 errors.append(f"Canvas : pilier {code} absent")
+            elif re.search(r"→[ \t]*$", sec, re.M):
+                errors.append(f"Canvas : pilier {code}, réponse ou renvoi (→) laissé vide")
             elif "→" not in sec:
                 warnings.append(f"Canvas : réponses du pilier {code} sans renvoi (→) vers un champ ou un fichier")
     if level >= 2 and get(p, "challenge.decision_record") not in (None, "required"):
@@ -217,7 +311,7 @@ def fiche(meta: dict, errors, warnings, info) -> str:
     lines = [
         f"# Fiche PLATON : {meta.get('title') or meta.get('id')}",
         "",
-        f"Générée le {date.today().isoformat()} par `tools/platon_validate.py`. "
+        f"Générée le {date.today().isoformat()} par `phylax validate`. "
         "Ne pas modifier à la main.",
         "",
         f"- **Agent** : `{meta.get('id')}`",
@@ -245,38 +339,3 @@ def fiche(meta: dict, errors, warnings, info) -> str:
     return "\n".join(lines)
 
 
-def main(argv: list[str]) -> int:
-    if not argv:
-        print(__doc__)
-        return 2
-    root = Path(argv[0]).resolve()
-    write = "--no-fiche" not in argv
-    agents = sorted(root.glob(".ai/agents/*/AGENT.md"))
-    if not agents:
-        print(f"Aucun agent trouvé sous {root}/.ai/agents/")
-        return 1
-    status = 0
-    for path in agents:
-        try:
-            meta = read_front_matter(path)
-        except Exception as exc:  # noqa: BLE001
-            print(f"✗ {path}: {exc}")
-            status = 1
-            continue
-        errors, warnings, info = validate(meta, root)
-        mark = "✓" if not errors else "✗"
-        print(f"{mark} {meta.get('id')} (niveau {info.get('level', '?')}) : "
-              f"{len(errors)} erreur(s), {len(warnings)} avertissement(s)")
-        for e in errors:
-            print(f"    erreur : {e}")
-        for w in warnings:
-            print(f"    avert. : {w}")
-        if write:
-            (path.parent / "FICHE-PLATON.md").write_text(fiche(meta, errors, warnings, info), encoding="utf-8")
-        if errors:
-            status = 1
-    return status
-
-
-if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))

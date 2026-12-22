@@ -1,6 +1,6 @@
 # Fiche PLATON : Agent de relance des factures impayées
 
-Générée le 2026-12-22 par `tools/platon_validate.py`. Ne pas modifier à la main.
+Générée le 2026-12-22 par `phylax validate`. Ne pas modifier à la main.
 
 - **Agent** : `relance-factures`
 - **Niveau d'autonomie** : 3

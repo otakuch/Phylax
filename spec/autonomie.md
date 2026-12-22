@@ -16,4 +16,4 @@ Ajouter un agent réduit la friction d'un processus, sans la supprimer. Ce table
 
 ## Adapter l'échelle
 
-L'échelle 0–4 est un défaut. Une organisation peut la remplacer par sa propre matrice d'autonomie : il suffit de modifier la table `REQUIREMENTS` dans `tools/platon_validate.py`.
+L'échelle 0–4 est un défaut. Une organisation peut la remplacer par sa propre matrice d'autonomie : il suffit de modifier la table `REQUIREMENTS` dans `phylax/validation.py`.

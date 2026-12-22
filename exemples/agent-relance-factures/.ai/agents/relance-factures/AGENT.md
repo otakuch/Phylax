@@ -55,10 +55,10 @@ platon:
     data_provenance: "ERP comptable de l'entreprise, lecture seule ; aucune donnée externe"
   neutrality:
     model_providers:
-      - name: "Modèle principal (à renseigner)"
+      - name: "Modèle principal (exemple)"
         region: EU
         role: primary
-      - name: "Modèle de repli (à renseigner)"
+      - name: "Modèle de repli (exemple)"
         region: CH
         role: fallback
     portability: true

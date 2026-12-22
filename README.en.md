@@ -4,9 +4,11 @@
 
 > *Phylax* is Greek for "guardian", after the guardians of the city in Plato's *Republic*. Phylax is an open format to declare, validate and audit **AI agents that act**, along the six pillars of the **P.L.A.T.O.N.** framework: Principles, Legality, Accountability, Transparency, Objectivity, Neutrality.
 
-Status: **draft v0.5** · Author: Naully Nicolas (Platopixel / Guérill-iA)
+Status: **draft v0.6** · Author: Naully Nicolas (Platopixel / Guérill-iA) · [Website](https://otakuch.github.io/Phylax/README.en.html)
 
-The specification, templates and examples are written in French. This page and its illustrations are in English.
+[![CI](https://github.com/otakuch/phylax/actions/workflows/ci.yml/badge.svg)](https://github.com/otakuch/phylax/actions/workflows/ci.yml)
+
+The specification, templates, skills, examples and command output are in French. This page and its illustrations are in English.
 
 ---
 
@@ -17,6 +19,55 @@ The specification, templates and examples are written in French. This page and i
 [![Demo video: an agent fills in its decision record, then gets interrogated (65 s)](docs/videos/phylax-demo-en.gif)](docs/videos/phylax-demo-en.mp4)
 
 In 65 seconds, with no sound: the agent writes its P.L.A.T.O.N. record before acting, answers the interrogation from that record, fails on an unrecorded question, and refuses an instruction hidden in an email. Click the animation to open the full-quality video ([MP4](docs/videos/phylax-demo-en.mp4)).
+
+## Get started in five minutes
+
+```bash
+pip install git+https://github.com/otakuch/phylax
+
+phylax init my-agent --level 2 --ci   # creates the agent file, canvas, log and GitHub check
+phylax validate                       # lists what still needs an answer
+phylax audit                          # checks everything, writes nothing
+```
+
+To see a complete agent, clone the repository and question the example:
+
+```bash
+git clone https://github.com/otakuch/phylax && cd phylax
+phylax audit   -C exemples/agent-relance-factures
+phylax explain -C exemples/agent-relance-factures d-2027-0112-007
+```
+
+| Command | Purpose |
+|---|---|
+| `phylax init` | create the files for a new agent, based on its autonomy level |
+| `phylax validate` | check agent files and write each agent's PLATON sheet |
+| `phylax record` | **the gate**: check and log a decision record before acting |
+| `phylax verify` | check that the log has not been altered |
+| `phylax check` | check the records in the log |
+| `phylax explain` | explain a decision from its record |
+| `phylax challenge` | question the agent about its decisions |
+| `phylax audit` | run everything, for continuous integration |
+| `phylax skills` | install the skills for an AI assistant |
+
+## Deploy
+
+- **GitHub**: `phylax init --ci`, or the step `uses: otakuch/phylax@main` in a workflow.
+- **Docker**: `docker build -t phylax https://github.com/otakuch/phylax.git`, then `docker run --rm -v "$PWD:/workspace" phylax audit`.
+- **In your code**: `from phylax import gate`. The action runs only if the gate allows it ([runnable example](exemples/integration-python/harnais.py)).
+
+`phylax record` exit codes: **0** logged, execute; **3** logged, do not execute (proposed, refused or escalated); **1** rejected, nothing logged; **2** usage error. Setting an agent to `status: suspended` makes the gate refuse everything. Full guide, in French: [`docs/deploiement.md`](docs/deploiement.md).
+
+## Skills
+
+The [`skills/`](skills/README.md) folder teaches an AI assistant to apply Phylax:
+
+| Skill | What it does |
+|---|---|
+| [`phylax-declarer`](skills/phylax-declarer/SKILL.md) | runs the interview and fills in an agent file |
+| [`phylax-consigner`](skills/phylax-consigner/SKILL.md) | writes the record and goes through the gate before acting |
+| [`phylax-interroger`](skills/phylax-interroger/SKILL.md) | explains or challenges a decision, from the record only |
+| [`phylax-auditer`](skills/phylax-auditer/SKILL.md) | runs a review and writes up the findings |
 
 ## Why this profile
 
@@ -37,7 +88,7 @@ Phylax distinguishes an **instruction** (text whose effect depends on how the mo
 |---|---|---|---|
 | **P** Principles | `charter`, `red_lines` | Refusal scenarios replayed for each version | Replay report |
 | **L** Legality | `jurisdiction`, `ai_act_role`, `risk_class`, `personal_data`, `legal_basis` | Blocking validation (high risk without impact assessment is rejected) | Impact assessment, review date |
-| **A** Accountability | `owner`, `human_gates`, `kill_switch`, `blast_radius` | Human gates, emergency stop, append-only log | Action log |
+| **A** Accountability | `owner`, `human_gates`, `kill_switch`, `blast_radius` | `phylax record` gate, emergency stop, hash-chained log | Action log |
 | **T** Transparency | `disclosure`, `trace`, `explanation` | Structured trace, cited sources | Retained traces |
 | **O** Objectivity | `eval_set`, `thresholds`, `data_provenance` | Regression test before deployment | Evaluation results |
 | **N** Neutrality | `model_providers`, `portability`, `conflicts_of_interest` | Tested provider fallback | Dependency register |
@@ -60,7 +111,7 @@ PLATON requirements grow with the agent's autonomy (proportionality, in the spir
 
 ![Autonomy sets the level of requirements](docs/illustrations/en/03-autonomie.svg)
 
-The higher the level, the more fields the validator makes mandatory. Requirements are cumulative: 5 fields at level 0, 29 at level 4 (plus the questioning fields). Details in [`spec/autonomie.md`](spec/autonomie.md).
+The higher the level, the more fields the validator makes mandatory. Requirements are cumulative: 5 fields at level 0, 35 at level 4. Details in [`spec/autonomie.md`](spec/autonomie.md).
 
 ## Challenging an agent: questioning in three stages
 
@@ -105,52 +156,24 @@ A task of *n* steps succeeds with a probability of roughly *p*ⁿ. At 100 steps,
 ## Repository layout
 
 ```
-spec/
-  platon.profile.v1.md      Field specification
-  autonomie.md              Requirements per autonomy level
-  tendances-2027.md         Trends → fields mapping
-  questionnement.md         Canvas, decision record, interrogation
-schema/
-  platon.profile.v1.schema.json   JSON Schema for the platon: block
-  platon.decision.v1.schema.json  JSON Schema for decision records
-templates/
-  canvas-platon.md          Blank P.L.A.T.O.N. canvas (12 questions)
-  consigne-explicabilite.md Shared instruction for producing records
-checklist/
-  platon-60-questions.md    The 60 PLATON questions → field or register
-docs/illustrations/         README diagrams (SVG; English versions in en/)
-docs/videos/                Demo video, French and English (MP4 and animated GIF)
-tools/
-  platon_validate.py        Validator + PLATON sheet generation
-  platon_challenge.py       Record checks, explanation, interrogation
-tests/
-  test_challenge.py         Consistency rule tests
-exemples/
-  agent-relance-factures/   Complete level-3 SME agent (invoice reminders)
+phylax/        Command and Python library
+skills/        Four skills for AI assistants
+templates/     Templates used by phylax init
+schema/        JSON Schemas for the profile and the decision record
+spec/          Specification: profile, autonomy, questioning, 2027 trends
+checklist/     The 60 PLATON questions → field or register
+exemples/      Complete level-3 SME agent, and Python integration
+docs/          Deployment guide, illustrations, videos
+tests/         Automated tests
+action.yml     GitHub Action
+Dockerfile     Docker image
 ```
-
-## Quick start
-
-```bash
-pip install pyyaml
-python3 tools/platon_validate.py exemples/agent-relance-factures
-```
-
-Then, to question the agent about its decisions:
-
-```bash
-python3 tools/platon_challenge.py check     exemples/agent-relance-factures relance-factures
-python3 tools/platon_challenge.py explain   exemples/agent-relance-factures relance-factures d-2027-0112-007
-python3 tools/platon_challenge.py challenge exemples/agent-relance-factures relance-factures --all
-python3 tests/test_challenge.py
-```
-
-The validator reads every `AGENT.md` under `.ai/agents/`, checks the fields required by the autonomy level and the conditional rules, then writes a **PLATON sheet** (`FICHE-PLATON.md`) per agent: what is declared, what is missing, and what remains a mere instruction. Tool output is in French.
 
 ## Known limits
 
 - This profile is a **governance and audit tool**, not a guarantee of legal compliance. It replaces neither a DPO, nor a lawyer, nor access management.
-- Mechanisms only protect actions that go through them, and separating instructions from data is not enough to stop prompt injection.
+- The gate only protects actions that go through it, and separating instructions from data is not enough to stop prompt injection.
+- The hash-chained log makes tampering visible; it does not prevent it. Truncation at the end only shows against a hash kept elsewhere.
 - The reference validator checks that declarations are **present and consistent**, not that they are true.
 - No measured reduction in incidents has been published yet.
 
@@ -161,7 +184,7 @@ The validator reads every `AGENT.md` under `.ai/agents/`, checks the fields requ
 
 ## Licence
 
-Code (`tools/`, `schema/`): Apache-2.0. Documentation, specification and examples: CC BY 4.0. See [`LICENSING.md`](LICENSING.md).
+Code: Apache-2.0. Documentation, specification, templates and skills: CC BY 4.0. See [`LICENSING.md`](LICENSING.md).
 
 ## Contributing
 

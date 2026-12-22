@@ -9,4 +9,7 @@ relative_links:
   collections: false
 exclude:
   - tests/
-  - tools/__pycache__/
+  - phylax/
+  - pyproject.toml
+  - Dockerfile
+  - action.yml

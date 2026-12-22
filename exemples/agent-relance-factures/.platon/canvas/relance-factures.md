@@ -53,7 +53,7 @@ Chaque message indique qu'il est rédigé par un assistant automatisé et nomme 
 
 **Quelles informations fournissons-nous pour que chacun comprenne les décisions ?**
 Chaque relance cite la facture, l'échéance et l'article des CGV appliqué. Sur demande, le client reçoit l'explication tirée du dossier de décision.
-→ `transparency.explanation`, `tools/platon_challenge.py explain`
+→ `transparency.explanation`, `phylax explain`
 
 ## O : Objectivité
 

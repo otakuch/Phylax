@@ -1,0 +1,14 @@
+name: Phylax
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"   # chaque lundi : signale les dates de revue dépassées
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: otakuch/phylax@main   # pour figer la version : remplacer main par l'identifiant d'un commit

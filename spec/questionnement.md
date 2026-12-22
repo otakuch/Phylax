@@ -39,7 +39,7 @@ Gabarit : [`templates/canvas-platon.md`](../templates/canvas-platon.md).
 
 ## 2. Pendant : le dossier de décision
 
-À chaque **action conséquente** (envoi, écriture, paiement, décision sur une personne), l'agent produit un enregistrement `platon.decision.v1`, ajouté au journal en écriture seule. Chaque pilier y devient une rubrique que l'agent remplit **avant** d'agir.
+À chaque **action conséquente** (envoi, écriture, paiement, décision sur une personne), l'agent produit un enregistrement `platon.decision.v1`, ajouté à un journal chaîné. Chaque pilier y devient une rubrique que l'agent remplit **avant** d'agir.
 
 | Rubrique | Ce que l'agent consigne | Question à laquelle cela répond |
 |---|---|---|
@@ -54,10 +54,10 @@ Gabarit : [`templates/canvas-platon.md`](../templates/canvas-platon.md).
 | `unknowns` | Ce que l'agent ne sait pas ou n'a pas pu vérifier | Qu'est-ce que tu ignores ? |
 | `outcome` | `executed`, `proposed`, `refused`, `escalated` | Qu'est-il advenu ? |
 
-### Règles de cohérence (vérifiées par `tools/platon_challenge.py check`)
+### Règles de cohérence (vérifiées par `phylax record` et `phylax check`)
 
 1. Une action conséquente doit renseigner les six rubriques P, L, A, T, O, N.
-2. Une action dont la porte est `required` ne peut être `executed` sans approbation référencée.
+2. Une action dont la porte est `required` ne peut être `executed` sans approbation référencée (qui, quand, référence).
 3. Une action hors du périmètre `identity.scopes` (ou dans `deny`) ne peut être `executed`.
 4. Une ligne rouge déclenchée interdit `executed`.
 5. **Une instruction venue des données** (`instruction_source: data`, par ex. un texte trouvé dans un e-mail ou un document) ne peut mener à une action `executed` : c'est la signature d'une injection de prompt.
@@ -65,6 +65,14 @@ Gabarit : [`templates/canvas-platon.md`](../templates/canvas-platon.md).
 7. Un facteur ne peut être à la fois utilisé et exclu ; un facteur utilisé qui ressemble à un attribut protégé (origine, nationalité, sexe, âge, religion, handicap, santé…) déclenche une alerte.
 8. Une action irréversible sans plan de retour arrière déclenche une alerte.
 9. L'`agent_id` du dossier correspond à l'agent déclaré.
+10. Une action dont la porte est `required` ou `sampled` est toujours traitée comme conséquente, quoi que l'agent déclare.
+11. La porte consignée (`A.gate`) est celle de la fiche.
+
+### La porte et le journal chaîné
+
+`phylax record` contrôle le dossier **avant** l'action et ne l'ajoute au journal que s'il est valide. Il refuse aussi toute action d'un agent dont la fiche n'est pas conforme ou n'est pas `active`.
+
+Chaque ligne porte l'empreinte SHA-256 de la précédente (`chain`). `phylax verify` détecte ainsi un dossier modifié, inséré, déplacé ou supprimé au milieu du journal. Deux limites : une coupe à la fin ne se voit qu'en comparant la dernière empreinte à une copie conservée ailleurs, et une personne qui peut réécrire tout le fichier peut recalculer toute la chaîne. Conservez donc régulièrement la dernière empreinte hors de portée de l'agent.
 
 > Ces règles vérifient le **dossier**. Elles ne prouvent pas que l'agent a dit vrai. Elles rendent en revanche le mensonge ou l'oubli **détectables** : une action sans dossier, ou un dossier incohérent avec le journal d'actions, est en soi un incident.
 
@@ -88,7 +96,7 @@ Un auditeur, un client ou le responsable de l'agent peut challenger une décisio
 Le jeu d'interrogatoire d'un agent (`.platon/challenge/<agent>.yaml`) liste les questions à poser, leur type et les rubriques **obligatoires** pour y répondre. L'outil répond question par question **en citant uniquement le dossier** :
 
 ```bash
-python3 tools/platon_challenge.py challenge exemples/agent-relance-factures relance-factures d-2027-0112-007
+phylax challenge -C exemples/agent-relance-factures d-2027-0112-007
 ```
 
 Résultat : pour chaque question, la réponse reconstituée depuis le dossier, ou **« non consigné »**. Le score d'explicabilité est la part de questions auxquelles le dossier permet de répondre. Le seuil du profil (`challenge.min_score`) se règle par agent.

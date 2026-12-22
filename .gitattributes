@@ -1,2 +1,5 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Fins de ligne LF partout, pour que l'exemple et les gabarits soient identiques sous Windows
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.mp4 binary

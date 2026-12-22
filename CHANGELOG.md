@@ -1,5 +1,29 @@
 # Journal des modifications
 
+## v0.6 (2026-12-22)
+
+**Déploiement**
+- Phylax devient un paquet Python avec une commande unique, `phylax`. Elle remplace les scripts `tools/platon_validate.py` et `tools/platon_challenge.py`.
+- `phylax init` crée tous les fichiers exigés par un niveau d'autonomie ; `phylax audit` enchaîne tous les contrôles.
+- GitHub Action (`action.yml`), image Docker, intégration continue sous Linux et Windows.
+- Guide de déploiement (`docs/deploiement.md`) et exemple d'intégration Python.
+
+**Porte et journal**
+- `phylax record` contrôle et consigne un dossier avant l'action ; codes de sortie distincts pour « exécuter » et « ne pas exécuter ».
+- Journal chaîné par empreintes SHA-256, vérifié par `phylax verify`.
+- `status: suspended` arrête un agent.
+
+**Skills**
+- Dossier `skills/` : `phylax-declarer`, `phylax-consigner`, `phylax-interroger`, `phylax-auditer`.
+
+**Corrections**
+- Un canvas vierge passait la validation.
+- La liste `deny` était ignorée quand `allow` était vide.
+- Un agent pouvait éviter les contrôles en déclarant une action « non conséquente ».
+- Une approbation incomplète était acceptée ; elle exige maintenant qui, quand et référence.
+- Les schémas JSON sont réellement appliqués.
+- L'illustration 03 compte désormais les champs de questionnement (35 au niveau 4, et non 29).
+
 ## v0.5 (2026-12-22)
 
 - Phylax devient un format autonome : en-tête commun `phylax.resource.v1` (spécifié dans `spec/platon.profile.v1.md`), vérifié par le validateur.

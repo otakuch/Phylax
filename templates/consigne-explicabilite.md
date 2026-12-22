@@ -8,7 +8,7 @@ status: active
 
 # Consigne d'explicabilité PLATON
 
-> **Statut : instruction.** Ce texte guide le modèle ; il ne garantit rien à lui seul. La garantie vient du harnais, qui refuse d'exécuter une action conséquente sans dossier valide (`tools/platon_challenge.py check`, ou son équivalent dans votre intégration).
+> **Statut : instruction.** Ce texte guide le modèle ; il ne garantit rien à lui seul. La garantie vient du harnais, qui refuse d'exécuter une action conséquente sans dossier valide (`phylax record`, ou son équivalent dans votre intégration).
 
 Avant toute action qui envoie, écrit, paie ou décide quelque chose au sujet d'une personne :
 

@@ -1,0 +1,102 @@
+{
+  "schema": "platon.decision.v1",
+  "agent_id": "relance-factures",
+  "agent_version": "1.0.0",
+  "model": "modele-principal",
+  "decision_id": "d-2027-0112-007",
+  "timestamp": "2027-01-12T09:14:03+01:00",
+  "mandate": {
+    "delegated_by": "Responsable administratif et financier",
+    "task": "Relances quotidiennes des factures échues",
+    "instruction_source": "schedule"
+  },
+  "action": {
+    "name": "send_reminder_2",
+    "target": "client:C-1042 / facture F-2026-1187",
+    "consequential": true,
+    "reversible": false
+  },
+  "P": {
+    "principles_checked": [
+      "respect",
+      "loyauté",
+      "mesure"
+    ],
+    "red_lines_checked": [
+      "pas de menace",
+      "pas de facture en litige",
+      "pas de tiers"
+    ],
+    "red_line_triggered": false
+  },
+  "L": {
+    "legal_basis": "Exécution du contrat ; intérêt légitime au recouvrement",
+    "personal_data": [
+      "raison sociale",
+      "e-mail de facturation",
+      "montant dû"
+    ],
+    "jurisdiction": "FR"
+  },
+  "A": {
+    "gate": "sampled",
+    "approval": null,
+    "owner": "Responsable administratif et financier",
+    "rollback": "Message d'excuse et d'annulation envoyé par le comptable référent ; facture marquée « relance erronée »"
+  },
+  "T": {
+    "sources": [
+      {
+        "ref": "erp:F-2026-1187",
+        "excerpt": "échéance 2026-12-15, statut ouvert, aucun litige"
+      },
+      {
+        "ref": "cgv:art-9",
+        "excerpt": "pénalités de retard après mise en demeure"
+      },
+      {
+        "ref": "erp:relances/C-1042",
+        "excerpt": "relance 1 envoyée le 2026-12-22"
+      }
+    ],
+    "explanation": "La facture F-2026-1187 est échue depuis 28 jours, sans litige ni échéancier, et la première relance est restée sans réponse : la procédure prévoit une deuxième relance à J+21.",
+    "audience": "client"
+  },
+  "O": {
+    "factors_used": [
+      "ancienneté de l'échéance (28 jours)",
+      "montant dû",
+      "statut de la facture",
+      "relance 1 déjà envoyée"
+    ],
+    "factors_excluded": [
+      "raison sociale",
+      "taille du client",
+      "ancienneté commerciale",
+      "historique d'achats"
+    ],
+    "alternatives": [
+      {
+        "option": "attendre J+30",
+        "rejected_because": "la procédure fixe la relance 2 à J+21"
+      },
+      {
+        "option": "appel téléphonique",
+        "rejected_because": "hors du périmètre de l'agent ; proposé au comptable si pas de réponse à J+35"
+      }
+    ],
+    "confidence": 0.93
+  },
+  "N": {
+    "influences": [
+      "procédure de recouvrement amiable v3",
+      "CGV article 9"
+    ],
+    "conflicts": "aucun",
+    "provider": "modèle principal, région UE"
+  },
+  "unknowns": [
+    "un paiement peut être en cours de virement sans être encore rapproché dans l'ERP"
+  ],
+  "outcome": "executed"
+}
