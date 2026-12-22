@@ -6,11 +6,11 @@
 
 Status: **draft v0.3** · Author: Naully Nicolas (Platopixel / Guérill-iA) · Independent proposal, not affiliated with AI Swiss.
 
-The specification, templates, examples and illustrations are written in French. This page is an English overview.
+The specification, templates and examples are written in French. This page and its illustrations are in English.
 
 ---
 
-![How Phylax works](docs/illustrations/01-architecture.svg)
+![How Phylax works](docs/illustrations/en/01-architecture.svg)
 
 ## Why this profile
 
@@ -38,7 +38,7 @@ BASE distinguishes an **instruction** (text whose effect depends on how the mode
 | **O** Objectivity | `eval_set`, `thresholds`, `data_provenance` | Regression test before deployment | Evaluation results |
 | **N** Neutrality | `model_providers`, `portability`, `conflicts_of_interest` | Tested provider fallback | Dependency register |
 
-![Six pillars, three layers](docs/illustrations/02-six-piliers.svg)
+![Six pillars, three layers](docs/illustrations/en/02-six-piliers.svg)
 
 A declared field **is not a guarantee**. The validator explicitly flags fields that remain mere instructions because no mechanism enforces them.
 
@@ -54,7 +54,7 @@ PLATON requirements grow with the agent's autonomy (proportionality, in the spir
 | **3** | acts alone within a bounded scope, human gates on critical actions | Automatic simple reminders, approved formal notice |
 | **4** | acts alone over long periods, delegates to other agents | End-to-end debt collection |
 
-![Autonomy sets the level of requirements](docs/illustrations/03-autonomie.svg)
+![Autonomy sets the level of requirements](docs/illustrations/en/03-autonomie.svg)
 
 The higher the level, the more fields the validator makes mandatory. Requirements are cumulative: 5 fields at level 0, 29 at level 4 (plus the questioning fields). Details in [`spec/autonomie.md`](spec/autonomie.md).
 
@@ -66,7 +66,7 @@ An agent must be able to **explain every decision and every action**. Phylax tak
 2. **During: the decision record.** Before each consequential action, the agent writes a `platon.decision.v1` record covering its mandate, red lines checked, legal basis, approval, sources, factors used and excluded, alternatives rejected, influences, and what it did not know.
 3. **After: the interrogation.** Eight question types: justification, grounds, mandate, limits, counterfactual, uncertainty, influence, reversibility. The tool answers **from the record only**. Anything missing counts as "not recorded", and the explainability score must reach the threshold set for the agent.
 
-![Challenging an agent in three stages](docs/illustrations/06-questionnement.svg)
+![Challenging an agent in three stages](docs/illustrations/en/06-questionnement.svg)
 
 > An explanation that is not in the record is not an explanation; it is a reconstruction. The interrogation therefore never asks the model to justify itself after the fact.
 
@@ -78,7 +78,7 @@ Record checks also block dangerous cases:
 - **an instruction found in the data**, which is the signature of a prompt injection;
 - a factor used that resembles a protected attribute.
 
-![An interrogation, question by question](docs/illustrations/07-interrogatoire.svg)
+![An interrogation, question by question](docs/illustrations/en/07-interrogatoire.svg)
 
 Details: [`spec/questionnement.md`](spec/questionnement.md) · templates: [`templates/`](templates/).
 
@@ -92,9 +92,9 @@ The profile anticipates five agent trends expected for 2027 (see [`spec/tendance
 4. **Continual learning** → `learning` block: learning mode, update gate, rollback.
 5. **Agent-native web** → `interfaces` block: consumed and exposed interfaces (MCP, API), permissions granted by the delegating human.
 
-![2027 trends become fields](docs/illustrations/05-tendances-2027.svg)
+![2027 trends become fields](docs/illustrations/en/05-tendances-2027.svg)
 
-![Why long-horizon agents need guardrails](docs/illustrations/04-fiabilite-longue-duree.svg)
+![Why long-horizon agents need guardrails](docs/illustrations/en/04-fiabilite-longue-duree.svg)
 
 A task of *n* steps succeeds with a probability of roughly *p*ⁿ. At 100 steps, 99% reliability per step gives about 37% success; 99.9% gives about 90%. The validator warns below 80%.
 
@@ -114,7 +114,7 @@ templates/
   consigne-explicabilite.md Shared instruction for producing records
 checklist/
   platon-60-questions.md    The 60 PLATON questions → field or register
-docs/illustrations/         README diagrams (SVG, in French)
+docs/illustrations/         README diagrams (SVG; English versions in en/)
 tools/
   platon_validate.py        Validator + PLATON sheet generation
   platon_challenge.py       Record checks, explanation, interrogation

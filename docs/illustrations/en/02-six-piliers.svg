@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 810" width="1200" height="810" role="img" aria-label="Six pillars, three layers">
+<title>Six pillars, three layers</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6675"/></marker></defs>
+<rect x="0" y="0" width="1200" height="810" rx="18" fill="#F6F1E9" stroke="none" stroke-width="1.5" />
+<path d="M40 30 h1120" stroke="#B5523B" stroke-width="3"/>
+<text x="40" y="78" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1E2A3A" font-weight="700" text-anchor="start">Six pillars, three layers</text>
+<text x="40" y="108" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#5B6675" font-weight="400" text-anchor="start">Each P.L.A.T.O.N. pillar is declared, enforced and proven</text>
+<rect x="270" y="140" width="296" height="58" rx="10" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="1.5" />
+<text x="290" y="166" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="start">Declaration</text>
+<text x="290" y="188" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#C9D2DD" font-weight="400" text-anchor="start">in the front matter</text>
+<path d="M544 169 h16" stroke="#FFFFFF" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="576" y="140" width="296" height="58" rx="10" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="1.5" />
+<text x="596" y="166" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="start">Mechanism</text>
+<text x="596" y="188" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#C9D2DD" font-weight="400" text-anchor="start">at runtime</text>
+<path d="M850 169 h16" stroke="#FFFFFF" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="882" y="140" width="296" height="58" rx="10" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="1.5" />
+<text x="902" y="166" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="start">Evidence</text>
+<text x="902" y="188" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#C9D2DD" font-weight="400" text-anchor="start">for the audit</text>
+<rect x="40" y="212" width="220" height="76" rx="10" fill="#B5523B" stroke="#B5523B" stroke-width="1.5" />
+<circle cx="76" cy="250" r="20" fill="#FFFFFF" opacity="0.18"/>
+<text x="76" y="258" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#FFFFFF" font-weight="800" text-anchor="middle">P</text>
+<text x="108" y="257" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="start">Principles</text>
+<rect x="270" y="212" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="288" y="256" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#B5523B" font-weight="500" text-anchor="start">charter · red_lines</text>
+<rect x="576" y="212" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="594" y="256" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">refusal scenarios replayed</text>
+<rect x="882" y="212" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="900" y="256" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">replay report</text>
+<rect x="40" y="298" width="220" height="76" rx="10" fill="#24364F" stroke="#24364F" stroke-width="1.5" />
+<circle cx="76" cy="336" r="20" fill="#FFFFFF" opacity="0.18"/>
+<text x="76" y="344" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#FFFFFF" font-weight="800" text-anchor="middle">L</text>
+<text x="108" y="343" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="start">Legality</text>
+<rect x="270" y="298" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="288" y="332" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#24364F" font-weight="500" text-anchor="start">jurisdiction · risk_class ·</text>
+<text x="288" y="352" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#24364F" font-weight="500" text-anchor="start">personal_data</text>
+<rect x="576" y="298" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="594" y="342" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">blocking validation</text>
+<rect x="882" y="298" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="900" y="342" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">dated impact assessment</text>
+<rect x="40" y="384" width="220" height="76" rx="10" fill="#B8862A" stroke="#B8862A" stroke-width="1.5" />
+<circle cx="76" cy="422" r="20" fill="#FFFFFF" opacity="0.18"/>
+<text x="76" y="430" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#FFFFFF" font-weight="800" text-anchor="middle">A</text>
+<text x="108" y="429" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="start">Accountability</text>
+<rect x="270" y="384" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="288" y="428" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#B8862A" font-weight="500" text-anchor="start">owner · human_gates · kill_switch</text>
+<rect x="576" y="384" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="594" y="428" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">human gates · emergency stop</text>
+<rect x="882" y="384" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="900" y="428" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">append-only log</text>
+<rect x="40" y="470" width="220" height="76" rx="10" fill="#2C6E6A" stroke="#2C6E6A" stroke-width="1.5" />
+<circle cx="76" cy="508" r="20" fill="#FFFFFF" opacity="0.18"/>
+<text x="76" y="516" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#FFFFFF" font-weight="800" text-anchor="middle">T</text>
+<text x="108" y="515" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="start">Transparency</text>
+<rect x="270" y="470" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="288" y="514" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#2C6E6A" font-weight="500" text-anchor="start">disclosure · trace · explanation</text>
+<rect x="576" y="470" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="594" y="514" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">structured trace, cited sources</text>
+<rect x="882" y="470" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="900" y="514" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">retained traces</text>
+<rect x="40" y="556" width="220" height="76" rx="10" fill="#6B4E8A" stroke="#6B4E8A" stroke-width="1.5" />
+<circle cx="76" cy="594" r="20" fill="#FFFFFF" opacity="0.18"/>
+<text x="76" y="602" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#FFFFFF" font-weight="800" text-anchor="middle">O</text>
+<text x="108" y="601" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="start">Objectivity</text>
+<rect x="270" y="556" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="288" y="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#6B4E8A" font-weight="500" text-anchor="start">eval_set · thresholds</text>
+<rect x="576" y="556" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="594" y="590" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">regression test before</text>
+<text x="594" y="610" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">deployment</text>
+<rect x="882" y="556" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="900" y="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">evaluation results</text>
+<rect x="40" y="642" width="220" height="76" rx="10" fill="#5B7F3A" stroke="#5B7F3A" stroke-width="1.5" />
+<circle cx="76" cy="680" r="20" fill="#FFFFFF" opacity="0.18"/>
+<text x="76" y="688" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#FFFFFF" font-weight="800" text-anchor="middle">N</text>
+<text x="108" y="687" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="start">Neutrality</text>
+<rect x="270" y="642" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="288" y="686" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#5B7F3A" font-weight="500" text-anchor="start">model_providers · portability</text>
+<rect x="576" y="642" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="594" y="686" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">tested provider fallback</text>
+<rect x="882" y="642" width="296" height="76" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="900" y="686" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1E2A3A" font-weight="400" text-anchor="start">dependency register</text>
+<text x="600" y="760" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1E2A3A" font-weight="500" text-anchor="middle" font-style="italic">A declaration is not a guarantee: only the mechanism acts, only the evidence can be checked.</text>
+<text x="1160" y="788" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5B6675" font-weight="400" text-anchor="end">Phylax · P.L.A.T.O.N. profile for AI agents · CC BY 4.0</text>
+</svg>

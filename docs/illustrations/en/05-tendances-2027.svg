@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="2027 trends become fields">
+<title>2027 trends become fields</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6675"/></marker></defs>
+<rect x="0" y="0" width="1200" height="720" rx="18" fill="#F6F1E9" stroke="none" stroke-width="1.5" />
+<path d="M40 30 h1120" stroke="#B5523B" stroke-width="3"/>
+<text x="40" y="78" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1E2A3A" font-weight="700" text-anchor="start">2027 trends become fields</text>
+<text x="40" y="108" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#5B6675" font-weight="400" text-anchor="start">Five agent trends, five blocks to declare, and the pillars they engage</text>
+<text x="40" y="160" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="700" text-anchor="start">2027 trend</text>
+<text x="420" y="160" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="700" text-anchor="start">Phylax block</text>
+<text x="1000" y="160" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="700" text-anchor="start">Pillars</text>
+<rect x="40" y="178" width="340" height="82" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="60" y="226" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#1E2A3A" font-weight="600" text-anchor="start">Agent identity and certification</text>
+<path d="M382 219 H414" stroke="#5B6675" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="420" y="178" width="560" height="82" rx="10" fill="#E7F1EF" stroke="#2C6E6A" stroke-width="1.5" />
+<text x="440" y="212" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#2C6E6A" font-weight="700" text-anchor="start">identity</text>
+<text x="440" y="238" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#1E2A3A" font-weight="400" text-anchor="start">credential · scopes · certifications</text>
+<circle cx="1020" cy="219" r="17" fill="#B8862A"/>
+<text x="1020" y="225" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">A</text>
+<circle cx="1064" cy="219" r="17" fill="#2C6E6A"/>
+<text x="1064" y="225" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">T</text>
+<rect x="40" y="274" width="340" height="82" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="60" y="322" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#1E2A3A" font-weight="600" text-anchor="start">Long-horizon agents</text>
+<path d="M382 315 H414" stroke="#5B6675" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="420" y="274" width="560" height="82" rx="10" fill="#E7F1EF" stroke="#2C6E6A" stroke-width="1.5" />
+<text x="440" y="308" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#2C6E6A" font-weight="700" text-anchor="start">runtime</text>
+<text x="440" y="334" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#1E2A3A" font-weight="400" text-anchor="start">max_duration · max_steps · checkpoints</text>
+<circle cx="1020" cy="315" r="17" fill="#B8862A"/>
+<text x="1020" y="321" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">A</text>
+<circle cx="1064" cy="315" r="17" fill="#6B4E8A"/>
+<text x="1064" y="321" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">O</text>
+<rect x="40" y="370" width="340" height="82" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="60" y="418" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#1E2A3A" font-weight="600" text-anchor="start">Orchestrated swarms</text>
+<path d="M382 411 H414" stroke="#5B6675" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="420" y="370" width="560" height="82" rx="10" fill="#E7F1EF" stroke="#2C6E6A" stroke-width="1.5" />
+<text x="440" y="404" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#2C6E6A" font-weight="700" text-anchor="start">runtime.orchestration</text>
+<text x="440" y="430" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#1E2A3A" font-weight="400" text-anchor="start">delegation_depth_max · inherit_constraints</text>
+<circle cx="1020" cy="411" r="17" fill="#B8862A"/>
+<text x="1020" y="417" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">A</text>
+<circle cx="1064" cy="411" r="17" fill="#5B7F3A"/>
+<text x="1064" y="417" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">N</text>
+<rect x="40" y="466" width="340" height="82" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="60" y="514" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#1E2A3A" font-weight="600" text-anchor="start">Continual learning</text>
+<path d="M382 507 H414" stroke="#5B6675" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="420" y="466" width="560" height="82" rx="10" fill="#E7F1EF" stroke="#2C6E6A" stroke-width="1.5" />
+<text x="440" y="500" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#2C6E6A" font-weight="700" text-anchor="start">learning</text>
+<text x="440" y="526" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#1E2A3A" font-weight="400" text-anchor="start">mode · update_gate (approval, regression, rollback)</text>
+<circle cx="1020" cy="507" r="17" fill="#6B4E8A"/>
+<text x="1020" y="513" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">O</text>
+<circle cx="1064" cy="507" r="17" fill="#2C6E6A"/>
+<text x="1064" y="513" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">T</text>
+<circle cx="1108" cy="507" r="17" fill="#B8862A"/>
+<text x="1108" y="513" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">A</text>
+<rect x="40" y="562" width="340" height="82" rx="10" fill="#FFFDF9" stroke="#DDD3C4" stroke-width="1.5" />
+<text x="60" y="610" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#1E2A3A" font-weight="600" text-anchor="start">Agent-native web (MCP, API)</text>
+<path d="M382 603 H414" stroke="#5B6675" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="420" y="562" width="560" height="82" rx="10" fill="#E7F1EF" stroke="#2C6E6A" stroke-width="1.5" />
+<text x="440" y="596" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#2C6E6A" font-weight="700" text-anchor="start">interfaces</text>
+<text x="440" y="622" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#1E2A3A" font-weight="400" text-anchor="start">consumes · exposes · mandate_required</text>
+<circle cx="1020" cy="603" r="17" fill="#24364F"/>
+<text x="1020" y="609" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">L</text>
+<circle cx="1064" cy="603" r="17" fill="#2C6E6A"/>
+<text x="1064" y="609" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">T</text>
+<circle cx="1108" cy="603" r="17" fill="#B8862A"/>
+<text x="1108" y="609" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">A</text>
+<text x="40" y="680" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6675" font-weight="400" text-anchor="start" font-style="italic">Inspired by IBM Technology's "AI trends 2027" outlook, translated into declarative requirements.</text>
+<text x="1160" y="698" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5B6675" font-weight="400" text-anchor="end">Phylax · P.L.A.T.O.N. profile for AI agents · CC BY 4.0</text>
+</svg>

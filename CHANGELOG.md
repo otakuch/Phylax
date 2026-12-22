@@ -12,7 +12,7 @@
 - Tests des règles (`tests/test_challenge.py`).
 - Pilier A renommé « Accountabilité », comme dans le canvas.
 - Illustrations 06 (questionnement) et 07 (interrogatoire).
-- Version anglaise du README (`README.en.md`).
+- Version anglaise du README (`README.en.md`) et des sept illustrations (`docs/illustrations/en/`).
 
 ## v0.2 — 2026-12-22
 
